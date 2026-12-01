@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f8ee">
+<meta name="description" content="走訪臺灣 AI 財務政策島，探索中小微企業的八個培力與輔導站。">
+<title>AI 財務政策島｜商業發展研究院</title>
+<style>
+:root{font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:#263e35;background:#f8f8ee;--ink:#263e35;--muted:#576e62;--paper:#fffdf5;--border:#e6eadd;--deep:#2f5b49}
+*{box-sizing:border-box}body{margin:0;min-width:320px}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #377c60;outline-offset:3px}button:disabled{cursor:progress;opacity:.65}button svg{display:block;width:21px;height:21px}h1,h2,h3,p{margin:0}
+.top{height:72px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fffef7;border-bottom:1px solid #e4e9d9;position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:11px;min-width:200px}.brand strong,.brand small{display:block}.brand strong{font-size:18px;letter-spacing:.05em}.brand small{font-size:12px;color:var(--muted);margin-top:3px}.brand-icon{width:40px;height:40px;border-radius:14px;background:#d8e9cc;display:grid;place-items:center;font-size:28px;color:#426f51}
+.top nav{display:flex;gap:4px;background:#eef1e6;padding:4px;border-radius:99px}.top button{border:0;background:none;padding:8px 14px;font-weight:700;font-size:14px;border-radius:99px;white-space:nowrap}.top .nav-active{background:#fffdf5;box-shadow:0 1px 4px #31423724}.top .profile{display:flex;gap:8px;align-items:center;border:1px solid #dce6d7;background:#f5f8ed;max-width:180px}.profile-dot{width:9px;height:9px;border-radius:50%;background:#68a57a;flex:none}#profile-name{overflow:hidden;text-overflow:ellipsis}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr) 370px;min-height:calc(100svh - 72px);max-width:1920px;margin:auto}
+.sidebar{background:#f9faef;border-right:1px solid var(--border);padding:21px 15px}.host{display:flex;align-items:center;gap:10px;background:#f3ecd9;border:1px solid #eee4cc;border-radius:17px;padding:7px 8px;min-height:77px}.host-art{width:53px;height:59px;flex:none}.host-art svg,.profile-art svg,.guide-art svg,.player svg,.pin-avatar svg{width:100%;height:100%}.host strong,.host small{display:block}.host strong{margin-top:1px;font-size:18px}.host small{font-size:12px;color:#645d52;margin-top:2px}.host-tag{font-size:11px;color:#714f31;background:#f5d997;padding:2px 6px;border-radius:6px;font-weight:700}
+.list-head{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:26px 2px 11px}.list-head h2{font-size:15px}.list-head span{font-size:12px;color:var(--muted);white-space:nowrap}
+.station-list{display:grid;gap:7px}.station-row{display:flex;align-items:center;gap:10px;text-align:left;min-height:54px;border:1px solid transparent;background:transparent;border-radius:13px;padding:6px 8px;width:100%}.station-row:hover{background:#f0f2e7}.station-row[aria-current="true"]{background:#fffdf5;border-color:#dce7d8;box-shadow:0 2px 4px #68816413}.row-icon,.detail-icon{border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent),white 78%);color:color-mix(in srgb,var(--accent),#233c35 55%);width:36px;height:36px;flex:none}.row-text{flex:1;min-width:0}.row-text strong,.row-text small{display:block}.row-text strong{font-size:14px}.row-text small{font-size:11px;color:var(--muted);margin-top:2px}.visited{color:#427b57;font-weight:bold}
+.world{isolation:isolate;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 54% 45%,#cdebdf 2%,#a8d9d4 61%,#a9d6d4 100%);min-height:730px}
+.world-title{position:absolute;z-index:2;top:26px;left:26px;pointer-events:none}.overline{display:block;font-size:11px;font-weight:800;letter-spacing:.19em;color:#3d746b}.world h1{font-size:clamp(28px,3.1vw,51px);font-weight:900;letter-spacing:.015em;line-height:1.28;margin:4px 0 3px;text-shadow:0 2px #d9f3e8}.world-title p{font-size:14px;color:#345e54}
+.map{width:min(100%,calc((100svh - 117px)*.921));aspect-ratio:700/760;position:relative;flex:none;margin:auto;touch-action:manipulation}.map canvas{display:block;width:100%;height:100%;cursor:crosshair}#pins{position:absolute;inset:0;pointer-events:none}.pin{position:absolute;transform:translate(-50%,-52%);display:flex;align-items:center;flex-direction:column;gap:0;padding:0;border:0;background:none;pointer-events:auto;z-index:2;min-width:44px}.pin-badge{width:36px;height:36px;display:grid;place-items:center;background:#fffdf0;border:2px solid var(--accent);border-radius:12px;box-shadow:0 3px #4a69495e;color:color-mix(in srgb,var(--accent),#293c34 44%);transition:transform .2s}.pin:hover .pin-badge,.pin[aria-current="true"] .pin-badge{transform:translateY(-4px);box-shadow:0 0 0 5px #fffae3ac,0 4px #45633c70}.pin[aria-current="true"] .pin-badge{background:var(--accent);color:#172c23;border-color:#fffae3}.pin-label{background:#fffae9;border-radius:7px;padding:3px 6px;font-weight:800;font-size:12px;color:#253d31;white-space:nowrap;box-shadow:0 1px 4px #3c5e4255;margin-top:3px}.pin-avatar{position:absolute;bottom:14px;right:-15px;width:26px;height:35px;z-index:-1;transform:rotate(5deg)}.pin[aria-current="true"]{z-index:4}.map-label{position:absolute;pointer-events:none;color:#397c77;font-size:13px;letter-spacing:.23em}.north{right:9%;top:16%;display:grid;text-align:center;gap:2px;font-weight:bold}.north span{font-size:34px;line-height:1}.strait{left:10%;top:42%;writing-mode:vertical-rl}.ocean{right:9%;top:54%;writing-mode:vertical-rl}
+.player{position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,-87%);transition:left .27s ease,top .27s ease;display:grid;justify-items:center;width:max-content}.player span{border-radius:8px;background:#2c5344;color:#fffdf1;padding:3px 6px;font-size:11px;font-weight:700;max-width:135px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.player svg{width:31px;height:41px;display:block}
+.map-help{display:flex;align-items:center;justify-content:center;gap:8px;z-index:6;position:absolute;bottom:21px;padding:6px 8px 6px 11px;border-radius:14px;background:#f5fff0e8;border:1px solid #8abdb5;color:#345e54;font-size:12px;box-shadow:0 2px 10px #59877c24;max-width:96%}.directions{display:flex;gap:3px}.map-help button{padding:3px 6px;background:#fffdf4;border:1px solid #b7d7c6;border-radius:6px;min-height:27px}.map-help .home{white-space:nowrap;font-weight:700}
+.detail{background:#fffdf5;border-left:1px solid var(--border);padding:21px 18px;min-width:0}.detail-header{display:flex;align-items:flex-start;gap:10px}.detail-icon{width:43px;height:43px}.detail-icon svg{width:24px}.eyebrow{font-size:12px;font-weight:800;color:var(--muted);display:block;margin-bottom:2px}.detail h2{font-size:21px;line-height:1.3}.lead{color:var(--muted);font-size:14px;line-height:1.6;margin:11px 0}
+.guide-card{display:flex;align-items:center;gap:8px;padding:5px 8px;background:#eef3e7;border:1px solid #e2eadd;border-radius:12px}.guide-art{width:33px;height:43px;flex:none}.guide-name{flex:1}.guide-card strong,.guide-card small{display:block}.guide-card strong{font-size:14px}.guide-card small{font-size:11px;color:var(--muted);margin-top:3px}.light-button{border:1px solid #d3e4d7;background:#fffdf5;border-radius:8px;padding:6px 8px;font-size:12px;font-weight:800;white-space:nowrap}.light-button:hover{background:#e4f0e1}.light-button svg{display:inline-block;vertical-align:middle;width:15px;height:15px;margin-right:3px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-top:13px}.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 6px;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}.tabs button[aria-selected="true"]{color:var(--deep);border-color:#5b9477}.tab-content{padding:13px 0 3px;min-height:200px}.tab-content h3{font-size:15px;margin:0 0 8px}.tab-content p,.tab-content li{font-size:14px;line-height:1.55}.tab-content ul{margin:0;padding-left:20px}.tab-content li+li{margin-top:8px}.note{color:var(--muted);margin-top:9px}.source{display:block;margin:13px 0;color:#516f61;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.firm{margin:0 0 7px;padding:7px 9px;border-radius:8px;background:#f0f3e8}.firm strong{font-size:14px}.firm p{margin:2px 0 0;color:var(--muted)}.event{display:grid;grid-template-columns:66px 1fr;align-items:center;gap:9px;border-bottom:1px solid var(--border);padding:9px 0}.event time{font-weight:bold;color:var(--deep);font-size:15px}.event strong{display:block;font-size:14px}.event small{display:block;color:var(--muted);margin-top:4px}.tentative{background:#f5ecd5;color:#72542e;padding:5px 8px;border-radius:6px;display:inline-block;font-size:12px;margin-bottom:3px;font-weight:700}
+.quick-case{padding:9px 10px;border-radius:10px;background:#f2f4e8;margin-top:12px}.quick-case strong{display:block;font-size:13px}.quick-case p{margin:4px 0 0;color:var(--muted);font-size:13px}.primary{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;border:0;background:var(--deep);color:#fffdf4;font-weight:800;padding:10px 14px;border-radius:10px;min-height:41px}.primary:hover{background:#214535}.primary svg{width:17px;height:17px}.contact-button{margin-top:7px}
+.chatbox{margin-top:8px}.bubble{padding:8px 10px;margin-bottom:6px;background:#eef3e7;border-radius:9px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.visitor{background:#f5ead7;margin-left:17px}.quick{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.chat-form{display:flex;gap:5px}.chat-form input{min-width:0;flex:1;padding:7px}
+dialog{width:min(94vw,435px);max-height:85svh;overflow:auto;border:1px solid #dce5d6;border-radius:17px;background:var(--paper);color:var(--ink);padding:20px;box-shadow:0 12px 55px #284c4155}dialog.wide{width:min(94vw,630px)}dialog::backdrop{background:#203e38a0}.dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:12px}.dialog-head p{color:var(--muted);font-size:14px;margin-top:5px}.dialog-head h2{font-size:21px}.close{background:#eff2e6;border:0;border-radius:8px;min-width:34px;height:34px;font-size:22px;line-height:1}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:12px}input,textarea{background:#fffefa;border:1px solid #bfcfc1;border-radius:8px;padding:8px;color:var(--ink)}label input,label textarea{display:block;width:100%;margin-top:5px}.form-hint,#form-feedback{font-size:13px;color:var(--muted);line-height:1.55;margin:7px 0}.profile-art{width:70px;height:92px;margin:0 auto 10px}.calendar-month{color:var(--deep);margin-top:15px}.event button{border:0;padding:0;background:none;text-align:left;color:var(--deep);font-weight:800;line-height:1.4}.event button:hover{text-decoration:underline}
+#toast{position:fixed;z-index:10;bottom:17px;left:50%;transform:translateX(-50%);background:#264d40;color:#fffdf1;padding:8px 12px;border-radius:8px;font-size:14px;pointer-events:none;opacity:0;transition:opacity .2s}#toast.visible{opacity:1}
+@media(max-width:1220px){.layout{grid-template-columns:201px minmax(0,1fr) 320px}.sidebar{padding:16px 10px}.detail{padding:17px 13px}.world-title{top:22px;left:17px}.world{min-height:680px}}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr) 310px}.sidebar{grid-column:1/-1;grid-row:2;border:0;border-top:1px solid var(--border);display:grid;grid-template-columns:185px 1fr;gap:10px}.list-head{margin:0;justify-content:flex-start;align-self:center;gap:10px}.station-list{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}.world{min-height:630px}.map{width:100%;max-width:590px}}
+@media(max-width:680px){.top{height:61px;padding:0 8px;gap:4px}.brand{min-width:0;gap:5px}.brand-icon{width:30px;height:30px;font-size:21px}.brand strong{font-size:13px;white-space:nowrap;letter-spacing:0}.brand small{font-size:10px;white-space:nowrap}.top nav{padding:3px}.top button{font-size:11px;padding:6px}.top .profile{gap:4px;max-width:90px}.profile-dot{width:6px;height:6px}.layout{display:flex;flex-direction:column}.world{min-height:0;padding:72px 0 43px}.world-title{top:12px;left:12px}.world h1{font-size:27px}.world-title p{font-size:12px}.map{max-width:500px}.detail{border-left:0;border-top:1px solid var(--border);padding:15px}.sidebar{order:3}.station-list{grid-template-columns:repeat(2,1fr)}.pin-badge{width:29px;height:29px;border-radius:9px}.pin-badge svg{width:17px;height:17px}.pin-label{font-size:10px;padding:2px 4px}.pin-avatar{width:21px;height:27px;right:-9px}.map-help{bottom:10px}.map-label{font-size:10px}.north span{font-size:25px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="brand-icon" aria-hidden="true">✦</span><div><strong>AI 財務政策島</strong><small>商業發展研究院・國際所</small></div></div>
+  <nav aria-label="主要導覽"><button type="button" id="map-nav" class="nav-active">探索島嶼</button><button type="button" id="events-nav">活動日曆</button></nav>
+  <button type="button" id="profile" class="profile"><span class="profile-dot"></span><span id="profile-name">設定暱稱</span></button>
+</header>
+<main class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="host"><div class="host-art" id="host-art"></div><div><span class="host-tag">島主</span><strong>Kevin Shen</strong><small>商研院國際所所長</small></div></div>
+    <div class="list-head"><h2>政策站導覽</h2><span id="progress">0 / 8 已造訪</span></div>
+    <div id="station-list" class="station-list"></div>
+  </aside>
+  <section class="world" aria-label="臺灣政策島地圖">
+    <div class="world-title"><span class="overline">TAIWAN · AI FINANCE</span><h1>AI 財務政策島</h1><p>走訪臺灣八站，找到企業的 AI 財務解方。</p></div>
+    <div class="map" id="map">
+      <canvas id="landscape" width="700" height="760" aria-hidden="true"></canvas>
+      <div class="map-label north" aria-hidden="true"><span>✧</span>N</div>
+      <div class="map-label strait" aria-hidden="true">臺灣海峽</div>
+      <div class="map-label ocean" aria-hidden="true">太平洋</div>
+      <div id="pins"></div>
+      <div class="player" id="player"><span id="player-name">旅人</span><div id="player-art"></div></div>
+    </div>
+    <div class="map-help"><span class="movement">↑ ↓ ← →　或點海島移動</span><div class="directions" aria-label="移動角色"><button type="button" data-move="left" aria-label="左移">←</button><button type="button" data-move="up" aria-label="上移">↑</button><button type="button" data-move="down" aria-label="下移">↓</button><button type="button" data-move="right" aria-label="右移">→</button></div><button type="button" class="home" id="home">回到起點</button></div>
+  </section>
+  <aside class="detail" id="detail" aria-label="政策站資訊"></aside>
+</main>
+<dialog id="profile-modal">
+  <form id="profile-form">
+    <div class="dialog-head"><h2>設定旅人暱稱</h2><button type="button" class="close" aria-label="關閉" data-close>×</button></div>
+    <div id="profile-art" class="profile-art"></div>
+    <label>顯示在島上的名字<input id="nickname" maxlength="16" required placeholder="輸入暱稱" autocomplete="off"></label>
+    <button class="primary" type="submit">登島探索</button>
+  </form>
+</dialog>
+<dialog id="events-modal" class="wide">
+  <div class="dialog-head"><div><h2>島上活動日曆</h2><p>2026 年 12 月至 2027 年 1 月・提案日期，待主辦單位確認。</p></div><button type="button" class="close" aria-label="關閉" data-close>×</button></div>
+  <div id="calendar"></div>
+</dialog>
+<dialog id="contact-modal">
+  <form id="contact-form">
+    <div class="dialog-head"><div><h2>登記聯絡意向</h2><p id="contact-topic"></p></div><button type="button" class="close" aria-label="關閉" data-close>×</button></div>
+    <label>企業或商號<input name="company" maxlength="100" required autocomplete="organization"></label>
+    <label>聯絡人<input name="name" maxlength="60" required autocomplete="name"></label>
+    <label>電子郵件<input type="email" name="email" maxlength="120" required autocomplete="email"></label>
+    <label>想瞭解的內容<textarea name="message" rows="3" maxlength="500"></textarea></label>
+    <p class="form-hint">聯絡資料會產生下載副本。請透過<a href="https://www.sme.gov.tw/drsme/drsme/Plan/plan_more?id=acbd11f7cf0b431091c80c8060daaf96" target="_blank" rel="noreferrer">中企署計畫頁所列窗口</a>洽詢。</p>
+    <button class="primary" type="submit">下載聯絡資料</button>
+    <p id="form-feedback" role="status"></p>
+  </form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const stations = [
+  {id:'talent', short:'人才學院', title:'AI 財務人才賦能', icon:'book', color:'#a86dca', x:61,y:18, guide:'紫芽顧問', part:'分項三', pages:'11–13、43', count:'89 場培訓', lead:'從財會觀念到 AI 實作，讓工具用得上日常工作。', work:['建立初階與中階公版教案、協同培訓中心及種子師資機制。','開辦財會培訓與財會團體專班，並將精選課程製成數位教材。','115 年辦理 89 場、培訓 2,616 人次，精進方向包含情境實作及人工覆核。'], firms:[], note:'附件公布培訓成果與產業分布，未列出受訓者所屬企業名單。', events:[['2026-12-10','AI 財務入門｜憑證辨識與人工覆核'],['2027-01-07','成本管理與獲利分析實作']], answer:'可從憑證辨識、報表生成或成本管理選一項日常工作練習，並安排同仁覆核輸出。'},
+  {id:'diagnosis',short:'診斷研究所',title:'企業數位成熟度診斷與輔導',icon:'scan',color:'#4b9ec3',x:41,y:29,guide:'藍波顧問',part:'分項四',pages:'14、44–46',count:'1,045 家診斷',lead:'從現有流程和工具盤點需求，找出轉型的第一步。',work:['以 12 題盤點進銷存、財務流程自動化、財務數據分析、成本與風險管理。','依企業需求產出診斷報告，由顧問協助媒合工具。','115 年診斷 1,045 家、訪視 270 家，並組成 15 名顧問團隊。'],firms:[],note:'附件呈現診斷及訪視家數，未逐家揭露名單。',events:[['2026-12-15','四構面診斷與需求盤點說明'],['2027-01-12','數位成熟度診斷諮詢時段']],answer:'準備現有帳務或進銷存流程、常用軟體以及最耗工的環節，即可開始盤點。'},
+  {id:'enterprise',short:'企業工具坊',title:'個別企業 AI 財務工具導入',icon:'store',color:'#d79a3c',x:59,y:37,guide:'金栗顧問',part:'分項四',pages:'14、45–46、50',count:'84 家導入',lead:'從一個高頻、耗工的財務流程開始，逐步驗證 AI 是否省時。',work:['訪視企業、釐清痛點，再依需求媒合 AI 財務或數位工具。','驗證導入前後的整理時間、錯誤或人工覆核負擔。','115 年促成 84 家導入，涵蓋憑證、費用管理及營運損益等情境。'],firms:[['達多科技股份有限公司','整合 Amazon、ERP 與成本資料，改善商品損益整理。'],['羅賓斯科技股份有限公司','導入智能費用管理，改善費用憑證與核銷。'],['弋揚科技股份有限公司','以 AI OCR 辨識支票單據，減少人工登打。']],events:[['2026-12-17','AI OCR 與費用核銷示範'],['2027-01-14','個別企業工具媒合與導入評估']],answer:'建議選一個重複量大、可測量耗時的流程做試點，例如支票登打、憑證整理或核銷。'},
+  {id:'supply',short:'供應鏈港灣',title:'供應鏈 AI 財務工具導入',icon:'box',color:'#578cce',x:34,y:47,guide:'海嶼顧問',part:'分項四',pages:'15–16、47',count:'6 個供應鏈',lead:'讓上游、下游看見同一筆訂單，減少重複登打與核對。',work:['針對採購、訂單與跨店財務分析需求，媒合跨企業智慧化方案。','串接下單、ERP 進銷存、出貨與帳款，並以庫存及帳款預警支援管理。','115 年媒合 6 個供應鏈、30 家企業導入。'],firms:[['雄泉鮮食企業股份有限公司','串接 LINE 下單、採購、出貨及收款流程。'],['景成展業','以 B2B 下單系統整合原本分散的訂單。'],['士美實業','以 B2B 下單系統減少電話及傳真確認。']],events:[['2026-12-22','供應鏈訂單與帳款串接示範'],['2027-01-19','核心企業帶動上下游導入座談']],answer:'先找一家具協作意願的上下游夥伴，確認訂單欄位、主檔與資料交換方式，再評估擴大。'},
+  {id:'district',short:'商圈小街',title:'商圈店家 AI 財務工具導入',icon:'shop',color:'#de778a',x:30,y:64,guide:'桃米顧問',part:'分項四',pages:'20、50–51',count:'13 個商圈組織交流',lead:'從訂單、收款、對帳與日結等小店會遇到的問題切入。',work:['透過商圈組織與在地顧問盤點店家流程，研擬商圈特色輔導方案。','115 年 11 月商圈交流邀請 13 個商圈組織分享需求。','點餐與支付、單據整理、日結及損益分析，可作為輕量工具的試行場景。'],firms:[['陳男商號','相關餐飲企業案例，導入 POS 智慧 LINE 點餐；附件未列其為商圈輔導名單。']],firmTitle:'相關案例',note:'附件未列出已接受商圈專案輔導的店家名單。',events:[['2026-12-23','小店收款、對帳與日結需求座談'],['2027-01-20','商圈店家輕量工具試用工作坊']],answer:'可先盤點點餐、收款及日結三個流程，從每天最耗工、又容易獨立改善的一項開始。'},
+  {id:'tools',short:'工具圖書館',title:'AI 財務工具應用地圖',icon:'map',color:'#549f74',x:52,y:55,guide:'青禾顧問',part:'分項四',pages:'17、48–49',count:'21 項臺灣適用工具',lead:'依企業現況搭配工具，先看流程，再看功能與相容性。',work:['盤點 116 種國內外工具，篩選 21 項有本地支援及採用實例的工具。','依資料與交易自動化、財會治理與洞察、營運流程管理分類。','評估時比對產業、既有系統、痛點、功能、成本與相容性。'],firmTitle:'報告所列工具供應商',firms:[['天冠資訊','訂單、庫存與供應鏈。'],['適才科技','客製工作流程及模組。'],['福迪兄弟','餐飲業財務分析。']],note:'此站展示工具供應商，附件未列出使用地圖接受輔導的三家企業。',events:[['2026-12-29','工具應用地圖導覽與選型示範'],['2027-01-21','既有系統相容性與工具比較諮詢']],answer:'尚無系統時，可先看輕量雲端工具。已有系統時，優先評估單點補強、資料匯入匯出及串接成本。'},
+  {id:'cases',short:'案例展望台',title:'亮點案例與產業擴散',icon:'star',color:'#df9064',x:46,y:73,guide:'橘光顧問',part:'分項四',pages:'20、50',count:'6 個典範案例',lead:'從企業的導入前後變化，找到自己也能採用的做法。',work:['彙整 4 家國內企業及 2 家供應鏈管理典範案例。','以案例文章、圖文、觀摩、線上直播及社群推廣擴散。','規劃以短影音、實地觀摩及工作坊協助跨業借鏡。'],firms:[['達多科技股份有限公司','案例顯示每月節省 25–45 小時人工整理。'],['羅賓斯科技股份有限公司','案例顯示人工輸入與審核工作減少 20%。'],['帝龍有限公司','案例顯示資料誤植減少約 80%。']],events:[['2026-12-30','三種 AI 財務導入案例線上分享'],['2027-01-26','從案例到試點｜成效指標工作坊']],answer:'比較案例時，先對照產業流程、既有資料與工具，再設計可觀察的驗證指標。'},
+  {id:'events',short:'觀摩研習園',title:'企業觀摩活動與研習活動',icon:'flag',color:'#8183ce',x:34,y:85,guide:'星帆顧問',part:'分項四',pages:'51',count:'4 場已完成活動',lead:'現場看流程，與企業交流導入經驗，帶回可實作的改善方案。',work:['115 年辦理三場國內觀摩及一場跨國協作研習。','11 月 17 日研習聚焦海外帳務、跨境收款及資料整合。','11 月 19 日舉行商圈交流，11 月 27 日進行達多科技及雄泉鮮食觀摩。'],firmTitle:'附件具名的觀摩企業',firms:[['達多科技股份有限公司','跨境電商銷售、庫存及商品損益。'],['雄泉鮮食企業股份有限公司','蔬果批發下單、採購、配送與帳款管理。']],note:'附件於此項明列兩家觀摩企業。',events:[['2026-12-24','企業觀摩行前導覽｜如何準備導入提問'],['2027-01-28','跨境收款與海外帳務 AI 實戰研習']],answer:'觀摩前可以準備最想解決的流程、現用工具與希望驗證的指標。近期場次先提供意向登記。'}
+];
+
+const coast = 'M 457 65 C 474 58 487 74 505 76 L 526 87 540 105 529 122 509 127 500 156 C 491 183 507 191 495 222 L 481 267 474 304 455 342 450 374 431 409 424 443 401 470 387 504 365 530 353 562 331 590 312 625 294 651 280 694 266 720 250 721 248 695 232 672 217 661 211 633 191 619 182 593 166 579 163 548 151 527 155 496 151 473 162 446 164 412 181 385 191 355 205 321 217 295 223 270 245 248 265 217 277 191 306 172 314 154 346 139 363 125 390 113 414 97 424 80 441 81 Z';
+const island = new Path2D(coast);
+const icons = {
+  book:'<path d="M3 5c4-1 6 0 9 2 3-2 5-3 9-2v13c-4-1-6 0-9 2-3-2-5-3-9-2zM12 7v13"/>',
+  scan:'<path d="M8 4H5a1 1 0 0 0-1 1v3m12-4h3a1 1 0 0 1 1 1v3M4 16v3a1 1 0 0 0 1 1h3m12-4v3a1 1 0 0 1-1 1h-3m-8-5 3-3 2 2 4-5"/>',
+  store:'<path d="M4 16v5h16V9l-6 4V9l-6 4V4H4zm4 1v4m4-4v4m4-4v4"/>',
+  box:'<path d="m12 3 9 5-9 5-9-5zm9 5v9l-9 5-9-5V8m9 5v9m-4-17 9 5"/>',
+  shop:'<path d="M3 9l2-5h14l2 5v3a3 3 0 0 1-4.5 2.6 3 3 0 0 1-4.5-.1 3 3 0 0 1-4.5.1A3 3 0 0 1 3 12zm2 6v6h14v-6m-9 6v-5h4v5M3 9h18"/>',
+  map:'<path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/>',
+  star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/>',
+  flag:'<path d="M5 21V4m0 1c3-2 5-2 8 0s5 2 7 0v10c-2 2-4 2-7 0s-5-2-8 0"/>',
+  chat:'<path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.4-3.3A7.5 7.5 0 1 1 20 11.5ZM9 11.5h.1m3.4 0h.1m3.4 0h.1"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'
+};
+function icon(name){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[name]+'</svg>';
+}
+function avatar(role,color,variant=0){
+  const hats = {
+    host:'<path d="m12 18-3-11 8 5 6-8 6 8 8-5-3 11z" fill="#f8bf53"/><path d="M13 18h20v4H13z" fill="#ffd778"/><path d="M8 39q15 8 30 0l4 16H4z" fill="#71569d"/><path d="m20 43 3 6 4-6" fill="#f8bf53"/>',
+    guide:'<path d="M11 16q1-12 12-12 11 0 13 12l-4 2H12z" fill="'+color+'"/><path d="M26 12q8-1 13 4 1 4-7 4H14l1-3z" fill="'+color+'"/><circle cx="23" cy="10" r="2.7" fill="#fff2bd"/><rect x="27" y="47" width="7" height="6" rx="1.5" fill="#fff0a4"/>',
+    player:'<path d="M9 17q1-11 13-11 11 0 15 11z" fill="#f4aa47"/><path d="M7 17q15-3 31 0v4H8z" fill="#f7c568"/><path d="M5 45h8v10H8q-3 0-3-3zm28 0h8v7q0 3-3 3h-5z" fill="#cf775c"/>'
+  };
+  const skin=['#f6c9a3','#efb78e','#e5a778','#ffd5b0'][variant%4];
+  const hair=['#544039','#463739','#664439','#513b32'][variant%4];
+  return '<svg viewBox="0 0 46 62" aria-hidden="true"><ellipse cx="23" cy="59" rx="15" ry="2.7" fill="#274337" opacity=".18"/><path d="M15 51v5q0 3 6 2v-6m4 0v6q7 1 7-3v-4" fill="#423a44"/><path d="M9 45q4-7 14-7 10 0 15 7l-3 10H12z" fill="'+color+'"/><path d="M8 26q0-13 15-13 14 0 15 13v5q-1 12-15 12-13 0-15-12z" fill="'+skin+'"/><path d="M8 29Q3 17 17 14q11-4 19 4l2 11-4-1-3-6q-9 5-17 2l-3 5z" fill="'+hair+'"/><circle cx="17" cy="30" r="1.45" fill="#393538"/><circle cx="29" cy="30" r="1.45" fill="#393538"/><ellipse cx="13" cy="34" rx="2.1" ry="1.1" fill="#ed9284"/><ellipse cx="33" cy="34" rx="2.1" ry="1.1" fill="#ed9284"/><path d="M21 34q2 3 4 0" fill="none" stroke="#724b4d" stroke-linecap="round"/>'+hats[role]+'</svg>';
+}
+function drawLandscape(){
+  const ctx=document.getElementById('landscape').getContext('2d');
+  let seed=171;
+  const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+  const fill=(path,color)=>{ctx.fillStyle=color;ctx.fill(path)};
+  const poly=(pts,color)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=color;ctx.fill()};
+  const oval=(x,y,rx,ry,color)=>{ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()};
+  const stroke=(path,color,width)=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke(path)};
+  for(let i=0;i<112;i++){
+    const x=random()*700,y=random()*760;
+    const wave=new Path2D('M '+x+' '+y+' q 8 -3 16 0 t 16 0');
+    stroke(wave,i%4?'#7db9b9':'#f3fff5',1.15);
+  }
+  ctx.save();ctx.translate(0,17);stroke(island,'#abdad2',27);fill(island,'#567c54');ctx.restore();
+  stroke(island,'#b9e5d8',27);stroke(island,'#f8e6a7',11);
+  const green=ctx.createLinearGradient(140,350,520,440);green.addColorStop(0,'#b6d47b');green.addColorStop(.51,'#adce78');green.addColorStop(1,'#70a970');
+  fill(island,green);
+  ctx.save();ctx.clip(island);
+  for(let i=0;i<170;i++){
+    const x=145+random()*390,y=55+random()*670,rx=4+random()*55;
+    oval(x,y,rx,rx*.28,['#e3dd9c55','#6ca27160','#88b97455','#d8e49788'][i%4]);
+  }
+  const fields=[[191,436],[187,472],[196,508],[227,551],[230,586],[276,224],[314,191],[356,140],[247,331],[188,546],[255,616]];
+  fields.forEach(([x,y],i)=>{
+    poly([[x,y],[x+35,y-11],[x+57,y],[x+22,y+11]],i%2?'#dce38d':'#d9cc78');
+    for(let j=0;j<5;j++)stroke(new Path2D('M '+(x+7+j*7)+' '+(y-2-j*2)+' l 20 10'),i%2?'#a9bd6d':'#bba965',1.4);
+  });
+  const river=new Path2D('M 433 265 Q 413 287 389 286 T 344 318 Q 315 351 285 349 T 205 379 M 385 427 Q 364 432 344 453 T 275 470 Q 246 469 216 491');
+  stroke(river,'#d6e8a9',12);stroke(river,'#83bebe',6);stroke(river,'#b9e0d0',2);
+  const mountain=(x,y,s)=>{
+    oval(x,y+7,s*.91,s*.25,'#59845a55');
+    poly([[x-s,y+5],[x-3,y-s],[x+s,y+8],[x+10,y+14]],'#73a56f');
+    poly([[x-3,y-s],[x+s,y+8],[x+10,y+14],[x+2,y-3]],'#507e60');
+    poly([[x-3,y-s],[x+s*.24,y-s*.5],[x+6,y-s*.44],[x-4,y-s*.54],[x-s*.31,y-s*.47]],'#c9d8a2');
+  };
+  [[473,181,30],[454,212,36],[464,254,34],[438,284,36],[421,331,39],[428,367,34],[407,399,36],[390,444,32],[383,474,28],[354,514,27],[343,563,23],[306,594,24],[287,630,19]].forEach(v=>mountain(...v));
+  const route=new Path2D();
+  const routePoints=[stations[0],stations[1],stations[2],stations[3],stations[5],stations[4],stations[6],stations[7]].map(s=>[s.x*7,s.y*7.6]);
+  routePoints.forEach(([x,y],i)=>i?route.lineTo(x,y):route.moveTo(x,y));
+  stroke(route,'#84774d60',10);stroke(route,'#fcdda0',7);
+  ctx.setLineDash([2,7]);stroke(route,'#fff2cc',2);ctx.setLineDash([]);
+  const trees=(x,y,s,i)=>{
+    oval(x+3,y+3,s*.85,3,'#48735348');
+    stroke(new Path2D('M '+x+' '+(y-7)+' v 8'),'#846743',1.8);
+    if(i%3){oval(x-3,y-7,s*.7,s*.69,'#618f56');oval(x+3,y-9,s*.66,s*.8,'#77a95d');oval(x,y-12,s*.5,s*.57,'#9cbd6f')}
+    else {poly([[x,y-s*2.4],[x+s*.85,y-3],[x-s*.85,y-3]],'#4c845e');poly([[x,y-s*2.4],[x,y-3],[x-s*.85,y-3]],'#6b9c61')}
+  };
+  for(let i=0;i<310;i++){
+    const x=151+random()*390,y=66+random()*655;
+    if(stations.some(s=>Math.hypot(x-s.x*7,y-s.y*7.6)<40))continue;
+    if(i%3)trees(x,y,3.5+random()*6.5,i);else oval(x,y,1.8,1.4,['#fff1b8','#faeab4','#789a67'][i%3]);
+  }
+  function cottage(x,y,color,wide){
+    const w=wide?38:25, h=24;
+    oval(x+3,y+5,w*.63,9,'#64784c55');
+    poly([[x-w/2,y-20],[x+w/2,y-20],[x+w/2,y+2],[x-w/2,y+2]],'#fff3ce');
+    poly([[x+w/2,y-20],[x+w/2+10,y-27],[x+w/2+10,y-6],[x+w/2,y+2]],'#d6b580');
+    poly([[x-w/2-5,y-17],[x,y-h-14],[x+w/2+5,y-17]],color);
+    poly([[x,y-h-14],[x+10,y-h-21],[x+w/2+15,y-25],[x+w/2+5,y-17]],color);
+    ctx.fillStyle='#577d78';ctx.fillRect(x-4,y-10,8,12);
+    ctx.fillStyle='#83b6ad';ctx.fillRect(x-w*.38,y-12,5,6);ctx.fillRect(x+w*.22,y-12,5,6);
+  }
+  stations.forEach((s,i)=>{
+    const x=s.x*7,y=s.y*7.6;
+    oval(x,y+3,33,15,'#f8e6a6a0');
+    cottage(x+9,y+6,s.color,true);
+    cottage(x-18,y+11,s.color,false);
+    trees(x+33,y+10,7,i);trees(x-33,y+6,7,i+1);
+  });
+  ctx.restore();
+  [[109,397],[98,414],[127,430],[120,451]].forEach(([x,y],i)=>{
+    oval(x,y+4,10-i,6,'#80b1a1');oval(x,y,11-i,7,'#f2e0a4');oval(x,y-2,8-i*.5,4.5,'#a2c17d');
+  });
+  const boat=(x,y,c)=>{
+    oval(x,y+5,19,4,'#6aa9aa88');
+    poly([[x-16,y],[x+16,y],[x+9,y+7],[x-10,y+7]],'#b8795e');
+    poly([[x,y-24],[x,y-2],[x-14,y-2]],'#fff2ca');poly([[x+3,y-18],[x+3,y-2],[x+12,y-2]],c);
+  };
+  boat(97,542,'#e7a27e');boat(548,377,'#e0ac62');boat(532,560,'#a28bb4');
+}
+
+const $=id=>document.getElementById(id);
+const storage={
+  get(key,fallback){try{return JSON.parse(localStorage.getItem('policy-island:'+key))??fallback}catch{return fallback}},
+  set(key,value){try{localStorage.setItem('policy-island:'+key,JSON.stringify(value))}catch{}}
+};
+const start={x:35,y:81};
+const visited=new Set(storage.get('visited',[]));
+let nickname=storage.get('nickname',''), position={...start}, active=0, tab='work', contactStation=null, toastTimer;
+const chats=new Map();
+const tabs=[['work','推動重點'],['firms','輔導案例'],['activities','活動'],['chat','問關主']];
+const selection=(i)=>i===active?'true':'false';
+const mobile=()=>matchMedia('(max-width: 680px)').matches;
+const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scrollToDetail=()=>$('detail').scrollIntoView({behavior:reduceMotion()?'instant':'smooth',block:'start'});
+function renderNav(){
+  $('progress').textContent=visited.size+' / '+stations.length+' 已造訪';
+  $('station-list').innerHTML=stations.map((s,i)=>
+    '<button type="button" class="station-row" data-station="'+i+'" aria-current="'+selection(i)+'" style="--accent:'+s.color+'"><span class="row-icon">'+icon(s.icon)+'</span><span class="row-text"><strong>'+s.short+'</strong><small>'+s.count+'</small></span>'+(visited.has(s.id)?'<span class="visited" aria-label="已造訪">✓</span>':'')+'</button>'
+  ).join('');
+  $('pins').innerHTML=stations.map((s,i)=>
+    '<button type="button" class="pin" data-station="'+i+'" aria-label="'+s.title+'" aria-current="'+selection(i)+'" style="--accent:'+s.color+';left:'+s.x+'%;top:'+s.y+'%"><span class="pin-avatar">'+avatar('guide',s.color,i)+'</span><span class="pin-badge">'+icon(s.icon)+'</span><span class="pin-label">'+s.short+'</span></button>'
+  ).join('');
+}
+function renderName(){
+  $('profile-name').textContent=nickname||'設定暱稱';
+  $('player-name').textContent=nickname||'旅人';
+}
+function move(x,y){
+  if(!$('landscape').getContext('2d').isPointInPath(island,x*7,y*7.6))return false;
+  position={x,y};
+  $('player').style.left=x+'%';$('player').style.top=y+'%';
+  return true;
+}
+function visit(i,desiredTab='work',scroll=true){
+  const s=stations[i];active=i;tab=desiredTab;
+  visited.add(s.id);storage.set('visited',[...visited]);
+  move(s.x-2.3,s.y+3.5)||move(s.x,s.y);
+  renderNav();renderDetail();
+  if(scroll&&mobile())scrollToDetail();
+}
+function listEvents(events,withStation=false){
+  return events.map(({date,title,s,index})=>
+    '<div class="event"><time datetime="'+date+'">'+date.slice(5).replace('-',' / ')+'</time><div>'+(withStation?'<button type="button" data-calendar-station="'+index+'">'+title+'</button><small>'+s.short+'</small>':'<strong>'+title+'</strong>')+'</div></div>'
+  ).join('');
+}
+function renderDetail(){
+  const s=stations[active];
+  $('detail').innerHTML=
+    '<div class="detail-header" style="--accent:'+s.color+'"><span class="detail-icon">'+icon(s.icon)+'</span><div><span class="eyebrow">'+s.part+' · '+s.short+'</span><h2>'+s.title+'</h2></div></div>'+
+    '<p class="lead">'+s.lead+'</p>'+
+    '<div class="guide-card"><span class="guide-art">'+avatar('guide',s.color,active)+'</span><div class="guide-name"><strong>'+s.guide+'</strong><small>'+s.short+'・虛擬關主</small></div><button class="light-button" data-tab="chat" type="button">'+icon('chat')+'向關主提問</button></div>'+
+    '<div class="tabs" role="tablist" aria-label="站點內容">'+tabs.map(([id,label])=>'<button id="tab-'+id+'" type="button" role="tab" data-tab="'+id+'" aria-controls="tab-content" aria-selected="'+(tab===id)+'">'+label+'</button>').join('')+'</div>'+
+    '<section class="tab-content" id="tab-content" role="tabpanel" aria-labelledby="tab-'+tab+'"></section>'+
+    '<button type="button" class="primary contact-button" id="contact-open">'+icon('mail')+'登記聯絡意向</button>'+
+    '<span class="source">期末簡報第 '+s.pages+' 頁</span>';
+  const content=$('tab-content');
+  if(tab==='work'){
+    content.innerHTML='<h3>推動工作</h3><ul>'+s.work.map(item=>'<li>'+item+'</li>').join('')+'</ul>'+
+      '<div class="quick-case"><strong>'+s.count+'</strong><p>115 年度期末簡報所列成果</p></div>';
+  }else if(tab==='firms'){
+    content.innerHTML='<h3>'+ (s.firmTitle||'報告具名的輔導案例') +'</h3>'+
+      s.firms.map(([name,work])=>'<article class="firm"><strong>'+name+'</strong><p>'+work+'</p></article>').join('')+
+      (s.note?'<p class="note">'+s.note+'</p>':'');
+  }else if(tab==='activities'){
+    content.innerHTML='<h3>近期活動構想</h3><span class="tentative">提案日期・待確認</span>'+
+      listEvents(s.events.map(([date,title])=>({date,title})))+'<p class="note">歡迎登記有興趣的主題。</p>';
+  }else{
+    content.innerHTML='<h3>與'+s.guide+'對話</h3><p class="note">虛擬關主依期末簡報提供常見問題導覽。</p>'+
+      '<div class="chatbox" id="chat-log" role="log" aria-live="polite"></div>'+
+      '<div class="quick" aria-label="常見問題"><button class="light-button" type="button" data-ask="我該從哪裡開始？">如何開始</button><button class="light-button" type="button" data-ask="有輔導案例嗎？">輔導案例</button><button class="light-button" type="button" data-ask="近期有什麼活動？">近期活動</button></div>'+
+      '<form id="chat-form" class="chat-form"><input aria-label="想問關主的問題" name="question" maxlength="200" required placeholder="輸入你的問題"><button type="submit" class="light-button">送出</button></form>';
+    renderChat();
+  }
+}
+function renderChat(){
+  const s=stations[active], log=$('chat-log');
+  const history=chats.get(s.id)||[[false,'歡迎來到'+s.short+'！你可以問我如何開始、有哪些案例，或近期活動構想。']];
+  log.replaceChildren(...history.map(([visitor,value])=>{
+    const bubble=document.createElement('p');bubble.className='bubble'+(visitor?' visitor':'');
+    bubble.textContent=(visitor?(nickname||'旅人'):s.guide)+'｜'+value;return bubble;
+  }));
+}
+function ask(value){
+  const question=value.trim();
+  if(!question)return;
+  const s=stations[active], history=chats.get(s.id)||[];
+  let reply=s.answer;
+  if(/活動|日期|報名|場次|何時|研習/.test(question)){
+    reply='目前為活動構想，需由主辦單位確認。'+s.events.map(([date,title])=>date+' '+title).join('；')+'。歡迎登記意向。';
+  }else if(/案例|廠商|名單|公司/.test(question)){
+    reply=s.firms.length?s.firms.map(([name,work])=>name+'：'+work).join('\n')+(s.note?'\n'+s.note:''):s.note;
+  }else if(/費用|補助|資格|窗口|申請|聯絡|客服/.test(question)){
+    reply='實際申請條件、費用及窗口請以計畫公告為準。可用「登記聯絡意向」整理你的需求。';
+  }else if(!/如何|怎樣|怎麼|開始|工具|診斷|流程|導入|財務|供應|培訓|盤點|商圈|建議|準備|AI/i.test(question)){
+    reply='我可以說明'+s.short+'的工作、案例及活動。若你的問題涉及個別企業情境，可以把需求寫入聯絡意向。';
+  }
+  chats.set(s.id,[...history,[true,question],[false,reply]].slice(-8));
+  renderChat();
+}
+function showToast(message){
+  $('toast').textContent=message;$('toast').classList.add('visible');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),2400);
+}
+const directions={left:[-2.3,0],right:[2.3,0],up:[0,-2.3],down:[0,2.3]};
+function nudge(direction){
+  const [x,y]=directions[direction];move(position.x+x,position.y+y);
+}
+drawLandscape();
+$('host-art').innerHTML=avatar('host','#765da0');
+$('player-art').innerHTML=avatar('player','#77a975',3);
+$('profile-art').innerHTML=avatar('player','#77a975',3);
+renderName();renderNav();renderDetail();move(start.x,start.y);
+$('landscape').addEventListener('pointerdown',e=>{
+  const b=e.currentTarget.getBoundingClientRect();
+  move((e.clientX-b.left)/b.width*100,(e.clientY-b.top)/b.height*100);
+});
+document.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]')||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+  const d={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down'}[e.key];
+  if(d){e.preventDefault();nudge(d)}
+  if(e.key==='Enter'&&!/BUTTON|A/.test(document.activeElement.tagName)){
+    const near=stations.findIndex(s=>Math.hypot(s.x-position.x,s.y-position.y)<7);
+    if(near>=0)visit(near);
+  }
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  if(b.dataset.station!==undefined){
+    const container=b.closest('#pins,#station-list');
+    const key=b.dataset.station;
+    const restoreFocus=document.activeElement===b;
+    visit(Number(key));
+    if(restoreFocus)container.querySelector('[data-station="'+key+'"]').focus({preventScroll:true});
+  }
+  if(b.dataset.move)nudge(b.dataset.move);
+  if(b.dataset.tab){
+    tab=b.dataset.tab;renderDetail();$('tab-'+tab).focus({preventScroll:true});
+  }
+  if(b.dataset.ask)ask(b.dataset.ask);
+  if(b.hasAttribute('data-close'))b.closest('dialog').close();
+  if(b.dataset.calendarStation!==undefined){
+    $('events-modal').close();visit(Number(b.dataset.calendarStation),'activities');
+  }
+  if(b.id==='contact-open'){
+    contactStation=stations[active];
+    $('contact-topic').textContent=contactStation.title;
+    $('form-feedback').textContent='';
+    $('contact-modal').showModal();
+  }
+});
+$('home').addEventListener('click',()=>{move(start.x,start.y);showToast('已回到起點')});
+$('map-nav').addEventListener('click',()=>{$('map').scrollIntoView({block:'nearest'});$('home').focus({preventScroll:true})});
+$('profile').addEventListener('click',()=>{$('nickname').value=nickname;$('profile-modal').showModal()});
+$('events-nav').addEventListener('click',()=>{
+  const events=stations.flatMap((s,index)=>s.events.map(([date,title])=>({date,title,s,index}))).sort((a,b)=>a.date.localeCompare(b.date));
+  $('calendar').innerHTML=[['2026-12','2026 年 12 月'],['2027-01','2027 年 1 月']].map(([prefix,label])=>'<h3 class="calendar-month">'+label+'</h3>'+listEvents(events.filter(e=>e.date.startsWith(prefix)),true)).join('');
+  $('events-modal').showModal();
+});
+$('profile-form').addEventListener('submit',e=>{
+  e.preventDefault();const input=$('nickname');const name=input.value.trim();
+  if(!name){input.setCustomValidity('請輸入暱稱');input.reportValidity();input.setCustomValidity('');return}
+  nickname=name;storage.set('nickname',nickname);renderName();$('profile-modal').close();
+  showToast('歡迎登島，'+nickname+'！');
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='chat-form')return;
+  e.preventDefault();const input=e.target.elements.question;ask(input.value);input.value='';input.focus();
+});
+$('contact-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=new FormData(e.currentTarget);
+  const company=f.get('company').trim(), name=f.get('name').trim(), email=f.get('email').trim();
+  if(!company||!name){$('form-feedback').textContent='請填寫企業名稱與聯絡人。';return}
+  const lines=['AI 財務政策島｜聯絡意向','主題：'+contactStation.title,'企業或商號：'+company,'聯絡人：'+name,'電子郵件：'+email,'想瞭解的內容：'+f.get('message').trim()];
+  const url=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+  const link=document.createElement('a');link.href=url;link.download='AI財務政策島_聯絡意向.txt';
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $('form-feedback').textContent='已產生下載副本，可透過計畫頁所列窗口洽詢。';
+});
+
+</script>
+</body>
+</html>
