@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f8f8ee">
-<meta name="description" content="走訪臺灣 AI 財務政策島，探索中小微企業的八個培力與輔導站。">
+<meta name="description" content="探索 AI 財務政策島的五座工作園區，走完人才培力、企業診斷、輔導訪視、工具媒合導入及案例擴散。">
 <title>AI 財務政策島｜商業發展研究院</title>
 <style>
 :root{font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:#263e35;background:#f8f8ee;--ink:#263e35;--muted:#576e62;--paper:#fffdf5;--border:#e6eadd;--deep:#2f5b49}
@@ -81,6 +81,21 @@ label{display:block;font-size:14px;font-weight:700;margin-bottom:12px}input,text
 @media(max-width:970px){.map-controls{top:110px}.journey{gap:8px}.journey-label strong{display:none}}
 @media(max-width:680px){.top nav button{padding:5px 4px}.journey{padding:6px}.journey ol{gap:3px}.journey li+li:before{margin-right:3px}.journey button{padding:4px 5px;font-size:11px}.journey li button span{width:15px;height:15px;margin-right:2px}.map-controls{right:8px;top:67px}.map-controls button{padding:4px 5px;font-size:11px}.world{padding-top:91px}.tour-panel{bottom:51px}.tour-tools button{font-size:11px;padding:4px 5px}}
 @media(max-width:680px){.sound-toggle{top:14px;right:9px;padding:5px 7px;font-size:11px}.pin-avatar{width:25px;height:33px;right:-13px}.pin-badge{width:24px;height:24px;border-radius:8px}.pin-badge svg{width:15px;height:15px}.player svg{width:33px;height:42px}.greeting{bottom:2%;font-size:12px}}
+.world{background:radial-gradient(ellipse at 54% 39%,#c2e8d8 0%,#91cfc6 54%,#6bb4b7 100%)}
+.world-title p{max-width:366px}
+.map-label.lagoon{top:50%;left:50%;transform:translate(-50%,-50%);color:#285d55;font-size:15px;font-weight:800;letter-spacing:.18em;white-space:nowrap}
+.map-label.north{right:10%;top:17%}
+.park-portrait{display:block;width:43px;height:48px;flex:none;background:color-mix(in srgb,var(--accent),white 83%);border-radius:12px}
+.park-portrait svg,.park-hero-figure svg{width:100%;height:100%;display:block}
+.station-row{padding:8px 7px}
+.station-row[aria-current=true]{background:color-mix(in srgb,var(--accent),white 88%);border-color:color-mix(in srgb,var(--accent),white 49%)}
+.pin-avatar{right:-35px;bottom:9px;width:47px;height:59px;filter:drop-shadow(1px 4px 2px #245b4890)}
+.pin-badge{font-weight:900;font-size:14px}
+.pin-label{border-bottom:2px solid var(--accent)}
+.park-hero{display:flex;align-items:flex-start;gap:7px;padding:15px 11px 13px 15px;margin-bottom:9px;border-radius:16px;background:radial-gradient(ellipse at 86% 2%,white,transparent 46%),linear-gradient(130deg,color-mix(in srgb,var(--accent),white 76%),#fff9ea);border:1px solid color-mix(in srgb,var(--accent),white 55%)}
+.park-copy{flex:1;min-width:0}.park-hero p{font-size:14px;line-height:1.6;color:#435e50;margin:7px 0 0}.park-hero-figure{width:83px;height:106px;flex:none;filter:drop-shadow(2px 4px 2px #3239333d)}
+.station-handoff{border:1px solid #deead9;background:#f3f7ee;border-radius:10px;padding:8px 9px;margin:9px 0;font-size:13px;color:#32503d}.station-handoff p{margin:4px 0 0}
+@media(max-width:680px){.pin-avatar{width:32px;height:41px;right:-21px;bottom:7px}.pin-badge{font-size:12px}.map-label.lagoon{font-size:12px}.park-hero-figure{width:70px;height:88px}}
 
 </style>
 </head>
@@ -97,16 +112,16 @@ label{display:block;font-size:14px;font-weight:700;margin-bottom:12px}input,text
 <main class="layout">
   <aside class="sidebar" id="sidebar">
     <div class="host"><div class="host-art" id="host-art"></div><div><span class="host-tag">島主</span><strong>Kevin Shen</strong><small>商研院國際所所長</small></div></div>
-    <div class="list-head"><h2>政策站導覽</h2><span id="progress">0 / 8 已造訪</span></div>
-    <label class="search-field" for="station-search">搜尋八個政策站</label>
+    <div class="list-head"><h2>五座工作園區</h2><span id="progress">0 / 5 已造訪</span></div>
+    <label class="search-field" for="station-search">搜尋工作園區</label>
     <input type="search" id="station-search" placeholder="輸入主題、案例或工作痛點">
     <fieldset class="filters"><legend>依工作分項篩選</legend><label><input type="checkbox" value="分項三" checked> 人才培育</label><label><input type="checkbox" value="分項四" checked> 診斷、導入及擴散</label></fieldset>
     <div id="station-list" class="station-list"></div>
     <p id="station-empty" hidden role="status">沒有符合的站點。</p>
     <button type="button" class="light-button journal-open" id="journal-nav">本次探索日誌</button>
   </aside>
-  <section class="world" id="world-map-panel" aria-label="臺灣政策島地圖">
-    <div class="world-title"><span class="overline">TAIWAN · AI FINANCE</span><h1>AI 財務政策島</h1><p>沿著五階段路徑，找到企業的下一站。</p></div>
+  <section class="world" id="world-map-panel" aria-label="五座轉型園區的環灣地圖">
+    <div class="world-title"><span class="overline">AI FINANCE · FIVE PARKS</span><h1>AI 財務政策島</h1><p>沿著五座橋，走完企業 AI 財務轉型的五個工作站。</p></div>
     <button type="button" id="sound-toggle" class="sound-toggle" aria-pressed="true">語音開啟</button>
     <div class="map-controls" aria-label="地圖檢視">
       <button type="button" id="connection-toggle" aria-pressed="true">協作線</button>
@@ -120,8 +135,7 @@ label{display:block;font-size:14px;font-weight:700;margin-bottom:12px}input,text
       <canvas id="landscape" width="700" height="760" aria-hidden="true"></canvas>
       <svg id="connections-layer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
       <div class="map-label north" aria-hidden="true"><span>✧</span>N</div>
-      <div class="map-label strait" aria-hidden="true">臺灣海峽</div>
-      <div class="map-label ocean" aria-hidden="true">太平洋</div>
+      <div class="map-label lagoon" aria-hidden="true">轉型環灣</div>
       <div id="pins"></div>
       <div class="player" id="player"><span id="player-name">旅人</span><div id="player-art"></div></div>
       <div class="greeting" id="greeting" role="status" aria-live="polite"></div>
@@ -176,7 +190,7 @@ label{display:block;font-size:14px;font-weight:700;margin-bottom:12px}input,text
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-const stations = [
+const priorStations = [
   {id:'talent', short:'人才學院', title:'AI 財務人才賦能', icon:'book', color:'#a86dca', x:61,y:18, guide:'紫芽顧問', part:'分項三', pages:'11–13、43', count:'89 場培訓', lead:'從財會觀念到 AI 實作，讓工具用得上日常工作。', work:['建立初階與中階公版教案、協同培訓中心及種子師資機制。','開辦財會培訓與財會團體專班，並將精選課程製成數位教材。','115 年辦理 89 場、培訓 2,616 人次，精進方向包含情境實作及人工覆核。'], firms:[], note:'附件公布培訓成果與產業分布，未列出受訓者所屬企業名單。', events:[['2026-12-10','AI 財務入門｜憑證辨識與人工覆核'],['2027-01-07','成本管理與獲利分析實作']], answer:'可從憑證辨識、報表生成或成本管理選一項日常工作練習，並安排同仁覆核輸出。'},
   {id:'diagnosis',short:'診斷研究所',title:'企業數位成熟度診斷與輔導',icon:'scan',color:'#4b9ec3',x:41,y:29,guide:'藍波顧問',part:'分項四',pages:'14、44–46',count:'1,045 家診斷',lead:'從現有流程和工具盤點需求，找出轉型的第一步。',work:['以 12 題盤點進銷存、財務流程自動化、財務數據分析、成本與風險管理。','依企業需求產出診斷報告，由顧問協助媒合工具。','115 年診斷 1,045 家、訪視 270 家，並組成 15 名顧問團隊。'],firms:[],note:'附件呈現診斷及訪視家數，未逐家揭露名單。',events:[['2026-12-15','四構面診斷與需求盤點說明'],['2027-01-12','數位成熟度診斷諮詢時段']],answer:'準備現有帳務或進銷存流程、常用軟體以及最耗工的環節，即可開始盤點。'},
   {id:'enterprise',short:'企業工具坊',title:'個別企業 AI 財務工具導入',icon:'store',color:'#d79a3c',x:59,y:37,guide:'金栗顧問',part:'分項四',pages:'14、45–46、50',count:'84 家導入',lead:'從一個高頻、耗工的財務流程開始，逐步驗證 AI 是否省時。',work:['訪視企業、釐清痛點，再依需求媒合 AI 財務或數位工具。','驗證導入前後的整理時間、錯誤或人工覆核負擔。','115 年促成 84 家導入，涵蓋憑證、費用管理及營運損益等情境。'],firms:[['達多科技股份有限公司','整合 Amazon、ERP 與成本資料，改善商品損益整理。'],['羅賓斯科技股份有限公司','導入智能費用管理，改善費用憑證與核銷。'],['弋揚科技股份有限公司','以 AI OCR 辨識支票單據，減少人工登打。']],events:[['2026-12-17','AI OCR 與費用核銷示範'],['2027-01-14','個別企業工具媒合與導入評估']],answer:'建議選一個重複量大、可測量耗時的流程做試點，例如支票登打、憑證整理或核銷。'},
@@ -186,9 +200,36 @@ const stations = [
   {id:'cases',short:'案例展望台',title:'亮點案例與產業擴散',icon:'star',color:'#df9064',x:46,y:73,guide:'橘光顧問',part:'分項四',pages:'20、50',count:'6 個典範案例',lead:'從企業的導入前後變化，找到自己也能採用的做法。',work:['彙整 4 家國內企業及 2 家供應鏈管理典範案例。','以案例文章、圖文、觀摩、線上直播及社群推廣擴散。','規劃以短影音、實地觀摩及工作坊協助跨業借鏡。'],firms:[['達多科技股份有限公司','案例顯示每月節省 25–45 小時人工整理。'],['羅賓斯科技股份有限公司','案例顯示人工輸入與審核工作減少 20%。'],['帝龍有限公司','案例顯示資料誤植減少約 80%。']],events:[['2026-12-30','三種 AI 財務導入案例線上分享'],['2027-01-26','從案例到試點｜成效指標工作坊']],answer:'比較案例時，先對照產業流程、既有資料與工具，再設計可觀察的驗證指標。'},
   {id:'events',short:'觀摩研習園',title:'企業觀摩活動與研習活動',icon:'flag',color:'#8183ce',x:34,y:85,guide:'星帆顧問',part:'分項四',pages:'51',count:'4 場已完成活動',lead:'現場看流程，與企業交流導入經驗，帶回可實作的改善方案。',work:['115 年辦理三場國內觀摩及一場跨國協作研習。','11 月 17 日研習聚焦海外帳務、跨境收款及資料整合。','11 月 19 日舉行商圈交流，11 月 27 日進行達多科技及雄泉鮮食觀摩。'],firmTitle:'附件具名的觀摩企業',firms:[['達多科技股份有限公司','跨境電商銷售、庫存及商品損益。'],['雄泉鮮食企業股份有限公司','蔬果批發下單、採購、配送與帳款管理。']],note:'附件於此項明列兩家觀摩企業。',events:[['2026-12-24','企業觀摩行前導覽｜如何準備導入提問'],['2027-01-28','跨境收款與海外帳務 AI 實戰研習']],answer:'觀摩前可以準備最想解決的流程、現用工具與希望驗證的指標。近期場次先提供意向登記。'}
 ];
+const [academy,diagnostic,enterprise,supply,district,tools,cases,events]=priorStations;
+const stations = [
+  {...academy, id:'talent', short:'詠學劇場', title:'人才培力', guide:'詩人・韻羽', role:'bard', color:'#ec8d70', x:50,y:23, scene:'樂譜階梯與露天舞台',
+    lead:'把財會難題化成能練習的任務，從憑證、報表或成本管理挑一項開始。',
+    take:'一項想改善的工作＋一份去識別的練習樣本',
+    work:[...academy.work,'把課堂練習整理成可帶入診斷的工作問題。']},
+  {...diagnostic, id:'diagnosis', short:'觀星塔', title:'企業診斷', guide:'法師・星衡', role:'mage', color:'#8b84d4', x:76,y:43, scene:'占星穹頂與資料稜鏡',
+    lead:'用四個診斷構面看清楚企業現況，找出值得深入訪視的財務痛點。',
+    take:'優先改善清單＋要帶給顧問確認的問題',
+    work:[diagnostic.work[0],'辨識痛點、現用工具與資料條件，排出優先順序。','115 年度完成 1,045 家企業診斷。']},
+  {id:'visit', short:'煉金工坊', title:'輔導訪視', guide:'鍊金術士・金砂', role:'alchemist', icon:'shop', color:'#daab53', x:66,y:72, scene:'試驗溫室與量測工作桌',
+    part:'分項四',pages:'14、20、44–46、51',count:'270 家訪視輔導',
+    lead:'跟著顧問把真正的工作流程走一遍，確認資料在哪裡、由誰處理、哪一步最耗工。',
+    take:'現況流程＋驗收指標＋工具需求',
+    work:['依診斷結果實地確認流程、資料與操作人員，找出重複登打、對帳或系統整合的卡點。','與企業定義一個可先試做的情境，記下導入前的時間、錯誤率或其他可比較的指標。','115 年度期末簡報列出 270 家訪視輔導，並組成 15 名顧問團隊。'],
+    firms:district.firms,firmTitle:'相關商圈與餐飲交流案例',note:district.note,events:district.events,
+    answer:'請先準備作業流程、常見表單與去識別的資料樣本，並找實際處理該流程的同仁一起說明。'},
+  {...tools, id:'tools', short:'裝備鍛造場', title:'工具媒合導入', guide:'戰士・鐵衛', role:'warrior', color:'#68a5c8', x:34,y:72, scene:'鍛造爐、裝備庫與試煉台',
+    pages:'14–17、45–49',count:'84 家企業導入',
+    lead:'根據訪視結果挑選合適工具，在一個可控的實務情境驗證有沒有改善。',
+    take:'工具選用理由＋試行紀錄＋導入前後比較',
+    work:[tools.work[0],'依單店、個別企業或供應鏈情境，比對功能、成本、資料交換與既有系統相容性。','以真實情境試行並覆核輸出。115 年度成果包含 84 家企業導入，另列 6 個供應鏈、30 家媒合導入的成果。'],
+    firmTitle:'導入案例',firms:[...enterprise.firms.slice(0,2),...supply.firms.slice(0,2)],note:'個別企業與供應鏈成果依簡報原口徑呈現。',events:[...tools.events,...supply.events],answer:tools.answer},
+  {...cases,id:'cases',short:'傳習林丘',title:'案例擴散',guide:'射手・青翎',role:'archer',color:'#73a874',x:24,y:43,scene:'樹梢瞭望台與案例展亭',
+    pages:'20、50–51',count:'6 個典範案例',
+    lead:'把導入前後的變化說清楚，讓其他同業能判斷哪一步值得跟著做。',
+    take:'一張案例卡＋可供同業參考的操作步驟',
+    work:[...cases.work,events.work[0]],events:[...cases.events,...events.events]}
+];
 
-const coast = 'M 457 65 C 474 58 487 74 505 76 L 526 87 540 105 529 122 509 127 500 156 C 491 183 507 191 495 222 L 481 267 474 304 455 342 450 374 431 409 424 443 401 470 387 504 365 530 353 562 331 590 312 625 294 651 280 694 266 720 250 721 248 695 232 672 217 661 211 633 191 619 182 593 166 579 163 548 151 527 155 496 151 473 162 446 164 412 181 385 191 355 205 321 217 295 223 270 245 248 265 217 277 191 306 172 314 154 346 139 363 125 390 113 414 97 424 80 441 81 Z';
-const island = new Path2D(coast);
 const icons = {
   book:'<path d="M3 5c4-1 6 0 9 2 3-2 5-3 9-2v13c-4-1-6 0-9 2-3-2-5-3-9-2zM12 7v13"/>',
   scan:'<path d="M8 4H5a1 1 0 0 0-1 1v3m12-4h3a1 1 0 0 1 1 1v3M4 16v3a1 1 0 0 0 1 1h3m12-4v3a1 1 0 0 1-1 1h-3m-8-5 3-3 2 2 4-5"/>',
@@ -248,190 +289,191 @@ function avatar(role,color,variant=0){
   <ellipse cx="20" cy="48" rx="5" ry="2.4" fill="#ed8d8c" opacity=".66"/><ellipse cx="49" cy="48" rx="5" ry="2.4" fill="#ed8d8c" opacity=".66"/>
   <path d="M30 48q4.5 7 9 0z" fill="#8a4850"/><path d="M32 48.5h5" stroke="#fff8e9" stroke-linecap="round"/>${hat}</svg>`;
 }
+
+const grounds=[
+  [[-103,7],[-83,-42],[-29,-71],[33,-71],[84,-42],[107,4],[76,39],[18,53],[-53,45]],
+  [[-92,10],[-84,-39],[-39,-65],[28,-62],[79,-35],[94,4],[75,39],[6,53],[-53,41]],
+  [[-103,3],[-77,-47],[-29,-62],[34,-62],[84,-40],[108,3],[78,39],[19,54],[-56,46]],
+  [[-102,5],[-75,-40],[-34,-63],[35,-60],[77,-43],[103,4],[79,46],[11,55],[-58,43]],
+  [[-95,5],[-79,-42],[-38,-65],[36,-60],[78,-33],[95,13],[67,44],[3,55],[-57,43]]
+];
+const xy=s=>[s.x*7,s.y*7.6];
+const island=new Path2D();
+function groundPath(outline,cx,cy){
+  const path=new Path2D();
+  outline.forEach(([x,y],i)=>i?path.lineTo(cx+x,cy+y):path.moveTo(cx+x,cy+y));
+  path.closePath();return path;
+}
+function bridgePolygon(from,to,width){
+  const [x,y]=xy(from),[u,v]=xy(to),distance=Math.hypot(u-x,v-y);
+  const dx=(y-v)*width/distance,dy=(u-x)*width/distance;
+  return [[x-dx,y-dy],[u-dx,v-dy],[u+dx,v+dy],[x+dx,y+dy]];
+}
+const islands=stations.map((s,i)=>groundPath(grounds[i],...xy(s)));
+const bridges=stations.map((s,i)=>groundPath(bridgePolygon(s,stations[(i+1)%stations.length],22),0,0));
+for(const p of [...islands,...bridges])island.addPath(p);
+const roleShapes={
+ bard:{hat:'M17 28c-2-8 26-24 34-11l4 12q-19-5-38-1z', trim:'M44 17Q52 3 61 5q-2 10-15 17z', gear:'<path d="M12 61q-11-9-10 3 0 17 11 15t7-18zm-2-1v12m4-10v10" fill="#e8ab58" stroke="#8d5135" stroke-width="2"/>', hair:'#59404a',skin:'#f6c6a7',hairline:'M12 32q8-15 23-12 17-3 23 14l-6 4-7-12q-10 9-23 7l-4 7z'},
+ mage:{hat:'M9 27Q20 20 22 14L37 2 42 17 56 25 66 29Q41 34 9 27Z',trim:'M22 24q16-4 34 1l-8 4-25-1z',gear:'<path d="M59 44v36" stroke="#825342" stroke-width="4"/><path d="m59 35 6 8-6 8-6-8z" fill="#8ddef7" stroke="#3d7299" stroke-width="1.5"/>',hair:'#dfdfed',skin:'#edb798',hairline:'M13 33q6-10 20-10 16-5 24 11l-4 11-6-13-7 1-4-3-8 5-7-2-4 12z'},
+ alchemist:{hat:'M17 25q0-15 17-15 17 0 20 15z',trim:'M15 24h42v5H15z',gear:'<path d="M53 52h10m-7 0v9l-6 11q-1 6 8 6 9 0 8-6l-6-11v-9z" fill="#ddfaf1" stroke="#426e59" stroke-width="2"/><path d="M53 71h11l1 4H52z" fill="#66c793"/>',hair:'#71472f',skin:'#dba17c',hairline:'M12 35q0-14 24-13 20-4 23 14l-6 4-6-12-8 7-10-1 4-7-13 8-3 5z'},
+ warrior:{hat:'M13 30v-7q4-16 21-16 17 0 23 16v7l-8 4-4-8H22l-4 8z',trim:'M30 26V8l4-3 4 3v18z',gear:'<path d="M8 55q9 3 16 0v12q-1 7-8 12-7-5-8-12z" fill="#6dade2" stroke="#e1edf5" stroke-width="2"/><path d="M15 59v12m-3-6h7" stroke="#dfedf7" stroke-width="2"/>',hair:'#483b3a',skin:'#e9ac88',hairline:'M12 33q6-11 22-10 19-2 22 10l-1 9-6-7-2-6-11 6-8-3-8 2-5 8z'},
+ archer:{hat:'M12 29Q15 7 35 7q22 3 26 27l-10 2-8-12-9-4-10 5-7 14Z',trim:'M44 20q9-15 16-13-2 8-14 16z',gear:'<path d="M59 51q15 13 0 29m0-29v29" fill="none" stroke="#885436" stroke-width="2"/><path d="M54 64h14" stroke="#fff3b2" stroke-width="2"/>',hair:'#774c38',skin:'#f4caa7',hairline:'M12 37q0-18 23-17 15 0 21 14l-5 7-7-11q-11 7-23 7l-5 5z'}
+};
+function keeper(s){
+  const f=roleShapes[s.role], id='keeper'+(++avatarSerial);
+  const grad=(name,color)=>`<radialGradient id="${id+name}" cx="30%" cy="24%" r="80%"><stop stop-color="${shade(color,.60)}"/><stop offset=".55" stop-color="${color}"/><stop offset="1" stop-color="${shade(color,-.32)}"/></radialGradient>`;
+  const use=n=>'url(#'+id+n+')';
+  const eyewear=s.role==='alchemist'?'<g fill="#b6e9e0" stroke="#654a37" stroke-width="2.4"><circle cx="26" cy="39" r="5"/><circle cx="44" cy="39" r="5"/><path d="M31 39h8"/></g>':'';
+  return `<svg viewBox="0 0 68 86" aria-hidden="true"><defs>${grad('skin',f.skin)}${grad('suit',s.color)}${grad('hair',f.hair)}${grad('gold','#ebb458')}</defs>
+    <ellipse cx="35" cy="81" rx="22" ry="4" fill="#254742" opacity=".22"/>
+    <rect x="20" y="70" width="13" height="11" rx="5" fill="#453b45"/><rect x="37" y="70" width="13" height="11" rx="5" fill="#453b45"/>
+    <rect x="14" y="51" width="43" height="24" rx="12" fill="${use('suit')}"/>
+    <path d="M24 54l11 12 11-12" fill="none" stroke="#fff2ca" stroke-width="2.6" stroke-linecap="round"/>
+    <ellipse cx="13" cy="65" rx="4" ry="6" fill="${use('skin')}"/><ellipse cx="56" cy="65" rx="4" ry="6" fill="${use('skin')}"/>
+    <rect x="12" y="19" width="46" height="40" rx="20" fill="${use('skin')}"/>
+    <path d="${f.hairline}" fill="${use('hair')}"/><path d="${f.hat}" fill="${use('suit')}"/><path d="${f.trim}" fill="${use('gold')}"/>
+    <ellipse cx="26" cy="40" rx="2.8" ry="3.7" fill="#322b34"/><ellipse cx="44" cy="40" rx="2.8" ry="3.7" fill="#322b34"/>
+    <circle cx="25" cy="39" r="1" fill="#fff"/><circle cx="43" cy="39" r="1" fill="#fff"/>
+    <ellipse cx="20" cy="47" rx="4" ry="2" fill="#eb8990" opacity=".7"/><ellipse cx="50" cy="47" rx="4" ry="2" fill="#eb8990" opacity=".7"/>
+    <path d="M31 47q4 6 8 0z" fill="#884754"/>${eyewear}${f.gear}</svg>`;
+}
 function drawLandscape(overhead=false){
   const ctx=document.getElementById('landscape').getContext('2d');
   ctx.clearRect(0,0,700,760);
-  let seed=171;
-  const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
-  const fill=(path,color)=>{ctx.fillStyle=color;ctx.fill(path)};
-  const poly=(pts,color)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=color;ctx.fill()};
-  const oval=(x,y,rx,ry,color)=>{ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()};
-  const stroke=(path,color,width)=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke(path)};
-  for(let i=0;i<112;i++){
-    const x=random()*700,y=random()*760;
-    const wave=new Path2D('M '+x+' '+y+' q 8 -3 16 0 t 16 0');
-    stroke(wave,i%4?'#7db9b9':'#f3fff5',1.15);
-  }
-  ctx.save();
-  ctx.translate(overhead?0:15,overhead?0:39);
-  ctx.shadowColor='#12545066';ctx.shadowBlur=overhead?0:29;
-  stroke(island,'#327c7477',31);
-  ctx.restore();
-  const cliffs=ctx.createLinearGradient(147,438,514,540);
-  cliffs.addColorStop(0,'#977553');cliffs.addColorStop(.46,'#b29263');cliffs.addColorStop(1,'#547163');
-  for(let depth=overhead?0:34;depth>=0;depth--){
-    ctx.save();ctx.translate(depth*.32,depth*.82);
-    if(depth===34)stroke(island,'#81d0c8',27);
-    stroke(island,depth%9<2?'#8a825b':cliffs,9);
-    fill(island,cliffs);ctx.restore();
-  }
-  stroke(island,'#fff4c4',11);stroke(island,'#e2b97d',5);
-  const green=ctx.createLinearGradient(170,300,520,530);green.addColorStop(0,'#dcf29b');green.addColorStop(.48,'#a8d472');green.addColorStop(1,'#61a278');
-  fill(island,green);
-  ctx.save();ctx.clip(island);
-  for(let i=0;i<170;i++){
-    const x=145+random()*390,y=55+random()*670,rx=4+random()*55;
-    oval(x,y,rx,rx*.28,['#e3dd9c55','#6ca27160','#88b97455','#d8e49788'][i%4]);
-  }
-  const fields=[[191,436],[187,472],[196,508],[227,551],[230,586],[276,224],[314,191],[356,140],[247,331],[188,546],[255,616]];
-  fields.forEach(([x,y],i)=>{
-    poly([[x,y],[x+35,y-11],[x+57,y],[x+22,y+11]],i%2?'#dce38d':'#d9cc78');
-    for(let j=0;j<5;j++)stroke(new Path2D('M '+(x+7+j*7)+' '+(y-2-j*2)+' l 20 10'),i%2?'#a9bd6d':'#bba965',1.4);
-  });
-  const river=new Path2D('M 433 265 Q 413 287 389 286 T 344 318 Q 315 351 285 349 T 205 379 M 385 427 Q 364 432 344 453 T 275 470 Q 246 469 216 491');
-  stroke(river,'#d6e8a9',12);stroke(river,'#83bebe',6);stroke(river,'#b9e0d0',2);
-  const mountain=(x,y,s)=>{
-    if(overhead){
-      oval(x,y,s*.85,s*.64,'#78a777');oval(x,y,s*.59,s*.45,'#95bc83');oval(x,y,s*.29,s*.22,'#c4d8a0');
-      return;
-    }
-    oval(x+10,y+11,s*.96,s*.28,'#3a795861');
-    const ridge=ctx.createLinearGradient(x-s,y-s,x+s,y+10);
-    ridge.addColorStop(0,'#c8df91');ridge.addColorStop(1,'#659a6d');
-    poly([[x-s,y+5],[x-3,y-s],[x+8,y-6],[x+10,y+14]],ridge);
-    poly([[x-3,y-s],[x+s,y+8],[x+10,y+14],[x+8,y-6]],'#4d866d');
-    poly([[x-3,y-s],[x+s*.28,y-s*.41],[x+5,y-s*.42],[x-6,y-s*.52],[x-s*.34,y-s*.44]],'#e0e9b8');
+  const poly=(points,color)=>{
+    ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=color;ctx.fill();
   };
-  [[473,181,30],[454,212,36],[464,254,34],[438,284,36],[421,331,39],[428,367,34],[407,399,36],[390,444,32],[383,474,28],[354,514,27],[343,563,23],[306,594,24],[287,630,19]].forEach(v=>mountain(...v));
-  const route=new Path2D();
-  const routePoints=[stations[0],stations[1],stations[2],stations[3],stations[5],stations[4],stations[6],stations[7]].map(s=>[s.x*7,s.y*7.6]);
-  routePoints.forEach(([x,y],i)=>i?route.lineTo(x,y):route.moveTo(x,y));
-  stroke(route,'#84774d60',10);stroke(route,'#fcdda0',7);
-  ctx.setLineDash([2,7]);stroke(route,'#fff2cc',2);ctx.setLineDash([]);
-  const trees=(x,y,s,i)=>{
-    if(overhead){oval(x,y,s*.76,s*.76,i%2?'#78a65e':'#568858');return}
-    oval(x+3,y+3,s*.85,3,'#48735348');
-    stroke(new Path2D('M '+x+' '+(y-7)+' v 8'),'#846743',1.8);
-    if(i%3){oval(x-3,y-7,s*.7,s*.69,'#618f56');oval(x+3,y-9,s*.66,s*.8,'#77a95d');oval(x,y-12,s*.5,s*.57,'#9cbd6f')}
-    else {poly([[x,y-s*2.4],[x+s*.85,y-3],[x-s*.85,y-3]],'#4c845e');poly([[x,y-s*2.4],[x,y-3],[x-s*.85,y-3]],'#6b9c61')}
+  const oval=(x,y,rx,ry,tone)=>{
+    ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=tone;ctx.fill();
   };
-  for(let i=0;i<310;i++){
-    const x=151+random()*390,y=66+random()*655;
-    if(stations.some(s=>Math.hypot(x-s.x*7,y-s.y*7.6)<40))continue;
-    if(i%3)trees(x,y,3.5+random()*6.5,i);else oval(x,y,1.8,1.4,['#fff1b8','#faeab4','#789a67'][i%3]);
+  const stroke=(path,color,width)=>{
+    ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke(path);
+  };
+  const paint=(path,tone)=>{ctx.fillStyle=tone;ctx.fill(path)};
+  const line=(a,b)=>new Path2D('M '+a.join(' ')+' L '+b.join(' '));
+  for(let i=0;i<79;i++){
+    const x=(i*139+32)%663,y=(i*67+18)%710;
+    stroke(new Path2D('M '+x+' '+y+' q 8 -3 16 0 t 16 0'),i%4?'#589f9f77':'#d2f5e5',1.4);
   }
-  function landmark(x,y,color,type){
-    const origin=[x,y], ivory='#f8e2a9', glass='#3e7290';
-    const p=(u,v,z)=>[origin[0]+.86*(u-v),origin[1]+.44*(u+v)-z];
-    const face=(points,tone)=>poly(points.map(([u,v,z])=>p(u,v,z)),tone);
-    function block(u,v,z,w,d,h,tone){
-      const right=u+w,front=v+d,top=z+h;
-      face([[u,front,z],[right,front,z],[right,front,top],[u,front,top]],shade(tone,-.12));
-      face([[right,v,z],[right,front,z],[right,front,top],[right,v,top]],shade(tone,-.37));
-      face([[u,v,top],[right,v,top],[right,front,top],[u,front,top]],shade(tone,.34));
+  stations.forEach((station,i)=>{
+    const a=xy(station),b=xy(stations[(i+1)%stations.length]),path=line(a,b);
+    if(!overhead){
+      ctx.save();ctx.translate(0,17);stroke(path,'#2966654f',39);ctx.restore();
+      ctx.save();ctx.translate(0,7);stroke(path,'#895c49',29);ctx.restore();
     }
-    function gable(u,v,z,w,d,h,tone){
-      face([[u,v+d,z],[u+w,v+d,z],[u+w/2,v+d,z+h]],tone);
-      face([[u+w,v+d,z],[u+w,v,z],[u+w/2,v,z+h],[u+w/2,v+d,z+h]],shade(tone,-.27));
-      stroke(new Path2D('M '+p(u+w/2,v,z+h).join(' ')+' L '+p(u+w/2,v+d,z+h).join(' ')),shade(tone,.55),2);
+    stroke(path,'#fff0c2',26);stroke(path,'#c79565',19);
+    ctx.setLineDash([1.5,7]);stroke(path,'#f3d9a3',18);ctx.setLineDash([]);
+  });
+  const terrain=['#b8d88a','#a9c5a4','#bfd783','#a9cfa5','#9bcb8c'];
+  islands.forEach((land,i)=>{
+    const [x,y]=xy(stations[i]),color=terrain[i];
+    if(!overhead)for(let depth=31;depth>0;depth--){
+      ctx.save();ctx.translate(depth*.18,depth*.77);
+      if(depth===31){ctx.shadowColor='#28595264';ctx.shadowBlur=10}
+      stroke(land,depth%8<2?'#9d805c':'#776952',6);paint(land,'#817153');ctx.restore();
     }
-    function windowAt(u,v,z,w=7,h=9){
-      face([[u,v,z],[u+w,v,z],[u+w,v,z+h],[u,v,z+h]],glass);
-      face([[u+1,v,z+2],[u+w-1,v,z+2],[u+w-1,v,z+h-2],[u+1,v,z+h-2]],'#a9e3e2');
+    stroke(land,'#fff0c9',9);
+    const fill=ctx.createLinearGradient(x-70,y-65,x+80,y+47);
+    fill.addColorStop(0,shade(color,.43));fill.addColorStop(1,color);
+    paint(land,fill);
+    ctx.save();ctx.clip(land);
+    for(let j=0;j<27;j++){const u=x+(j*59)%185-93,v=y+(j*73)%103-50;oval(u,v,1.5,1.3,j%2?'#f6e8b4':'#79a86d')}
+    ctx.restore();
+  });
+  function tree(x,y,size,green='#5c9e73'){
+    if(!overhead){oval(x+3,y+3,size,3,'#3d7c594c');stroke(line([x,y-8],[x,y+2]),'#8b6e4e',2)}
+    const v=overhead?y:y-size;
+    oval(x,v,size,size*.88,shade(green,-.18));oval(x-2,v-3,size*.68,size*.66,green);
+    oval(x-4,v-6,size*.4,size*.35,shade(green,.22));
+  }
+  function park(s,i){
+    const [x,y]=xy(s), c=s.color;
+    const proj=(u,v,z=0)=>[x+(u-v)*.86,y-9+(u+v)*.43-(overhead?0:z)];
+    const face=(points,tone)=>poly(points.map(p=>proj(...p)),tone);
+    function box(u,v,w,d,h,tone,z=0){
+      const r=u+w,f=v+d,t=z+h;
+      if(!overhead){
+        face([[u,f,z],[r,f,z],[r,f,t],[u,f,t]],shade(tone,-.16));
+        face([[r,v,z],[r,f,z],[r,f,t],[r,v,t]],shade(tone,-.36));
+      }
+      face([[u,v,t],[r,v,t],[r,f,t],[u,f,t]],shade(tone,.25));
     }
-    function flag(u,v,z){
-      const foot=p(u,v,z), tip=p(u,v,z+21);
-      stroke(new Path2D('M '+foot.join(' ')+' L '+tip.join(' ')),'#fff3c6',2.4);
-      poly([tip,[tip[0]+15,tip[1]+4],[tip[0]+13,tip[1]+11],[tip[0],tip[1]+7]],shade(color,.35));
+    function roof(u,v,w,d,z,h){
+      if(overhead){box(u,v,w,d,0,c);return}
+      face([[u,v+d,z],[u+w,v+d,z],[u+w/2,v+d,z+h]],c);
+      face([[u+w,v,z],[u+w,v+d,z],[u+w/2,v+d,z+h],[u+w/2,v,z+h]],shade(c,-.25));
+      face([[u,v,z],[u,v+d,z],[u+w/2,v+d,z+h],[u+w/2,v,z+h]],shade(c,.24));
     }
-    oval(x+10,y+19,44,19,'#31574069');
-    block(-25,-25,0,50,50,6,shade(color,.4));
-    block(-21,-21,6,42,42,3,'#fff2cf');
-    switch(type){
-      case 'book':
-        block(-15,-13,9,30,28,25,ivory);gable(-18,-15,34,36,32,14,color);
-        windowAt(-10,15,20);windowAt(4,15,20);windowAt(-2,15,9,6,9);
-        break;
-      case 'scan':
-        block(-17,-15,9,34,29,15,ivory);block(-12,-11,24,24,23,12,color);
-        oval(...p(0,0,36),11,5,'#d9faff');oval(...p(0,0,39),8,9,'#98dbee');
-        flag(9,-5,36);windowAt(-9,14,13,16,7);
-        break;
-      case 'store':
-        block(-18,-14,9,35,30,23,ivory);block(-19,-15,32,37,32,5,color);
-        block(3,-12,37,9,9,17,color);block(2,-13,54,11,11,3,ivory);
-        windowAt(-13,16,17);windowAt(-2,16,17);windowAt(9,16,17);
-        break;
-      case 'box':
-        block(-20,-13,9,27,27,21,ivory);gable(-22,-14,30,31,29,10,color);windowAt(-16,14,9,17,15);
-        block(9,-9,9,12,13,10,color);block(9,-9,19,12,13,9,'#e4aa63');block(8,7,9,12,12,9,'#e4aa63');
-        break;
-      case 'shop':
-        block(-16,-13,9,32,27,25,ivory);block(-18,-15,34,36,31,6,color);
-        windowAt(-12,14,12,17,12);windowAt(8,14,9,6,15);
-        for(let i=0;i<7;i++)face([[-18+i*5,14,30],[-13+i*5,14,30],[-13+i*5,21,23],[-18+i*5,21,23]],i%2?'#fff4ca':color);
-        break;
-      case 'map':
-        block(-17,-15,9,32,29,23,ivory);block(-19,-17,32,36,33,4,color);
-        block(-12,-14,36,26,22,7,color);windowAt(-12,14,17,21,10);flag(10,-5,43);
-        break;
-      case 'star':
-        block(-15,-14,9,30,28,15,ivory);block(-11,-11,24,22,21,13,color);
-        block(-14,-13,37,28,25,5,ivory);block(-12,-11,42,24,21,5,color);flag(0,0,47);
-        windowAt(-8,10,29,15,6);break;
-      case 'flag':
-        block(-17,-12,9,34,26,9,color);
-        [[-15,-10],[12,-10],[-15,9],[12,9]].forEach(([u,v])=>block(u,v,18,4,4,16,ivory));
-        gable(-19,-14,34,38,30,14,color);flag(2,-8,46);break;
+    tree(x-70,y-5,11);tree(x+68,y+5,9);tree(x+53,y+23,7);tree(x-55,y+26,7);
+    if(!overhead)oval(x+8,y+9,52,24,'#53785a55');
+    box(-32,-27,65,56,6,'#efe0a3');
+    if(s.role==='bard'){
+      box(-14,-21,41,26,10,c,6);
+      box(-27,-23,5,30,24,'#fff1be',6);
+      box(25,-23,5,30,24,'#fff1be',6);
+      roof(-29,-25,62,32,30,14);
+      [7,13,19].forEach((v,j)=>box(-18,v,37,7,7-j*2,c,6));
+      const [a,b]=proj(5,-11,41);
+      ctx.fillStyle='#fff8d2';ctx.font='bold 20px sans-serif';ctx.fillText('♫',a-9,b+4);
+    }else if(s.role==='mage'){
+      box(-19,-20,39,38,37,'#c0b7e8',6);
+      const p=proj(0,0,42);oval(...p,27,overhead?22:12,shade(c,-.25));
+      const dome=proj(0,0,51);oval(...dome,22,overhead?19:17,c);
+      oval(dome[0]-5,dome[1]-3,12,overhead?11:9,shade(c,.43));
+      const prism=proj(25,12,17);poly([[prism[0],prism[1]-14],[prism[0]+9,prism[1]],[prism[0],prism[1]+10],[prism[0]-9,prism[1]]],'#a0dfef');
+    }else if(s.role==='alchemist'){
+      box(-23,-20,44,29,24,'#86bc97',6);roof(-26,-23,50,32,30,13);
+      if(!overhead){
+        face([[-22,9,11],[18,9,11],[18,9,27],[-22,9,27]],'#b7ead4');
+        [-13,-3,7].forEach(u=>stroke(line(proj(u,9,11),proj(u,9,27)),'#659c83',2));
+      }
+      box(-18,14,36,9,7,'#be865f',6);
+      const flask=proj(10,17,21);oval(...flask,10,8,'#f4c878');oval(flask[0]-3,flask[1]-2,4,3,'#fff1a4');
+    }else if(s.role==='warrior'){
+      box(-22,-20,44,31,25,'#dce3d3',6);roof(-25,-23,50,37,31,14);
+      box(10,-22,12,14,38,'#93877c',6);box(8,-24,16,18,5,c,44);
+      box(-18,15,29,9,6,'#8b9697',6);box(-11,16,16,5,6,c,12);
+      const fire=proj(-10,12,24);oval(...fire,8,5,'#e5a959');
+    }else{
+      box(-11,-17,25,26,29,'#b4916c',6);
+      box(-16,-21,36,35,5,'#f1d98a',35);roof(-19,-24,42,40,40,13);
+      tree(x+35,y+6,14,'#7fb37b');tree(x-35,y+20,10);
+      const target=proj(20,21,17);
+      oval(...target,12,overhead?12:10,'#f6e4b9');oval(...target,7,overhead?7:6,'#df876f');oval(...target,3.5,3,'#fff4c7');
     }
   }
-  stations.forEach((s,i)=>{
-    const x=s.x*7,y=s.y*7.6;
-    oval(x,y+3,37,18,'#f8e6a6ba');
-    if(overhead){
-      ctx.fillStyle='#fff2c6';ctx.fillRect(x-20,y-19,40,38);
-      ctx.fillStyle=s.color;ctx.fillRect(x-15,y-14,30,28);
-      ctx.fillStyle=shade(s.color,.5);ctx.fillRect(x-2,y-14,4,28);
-    }else landmark(x+12,y-18,s.color,s.icon);
-    trees(x+39,y+12,8,i);trees(x-31,y+11,8,i+1);
-  });
-  ctx.restore();
-  [[109,397],[98,414],[127,430],[120,451]].forEach(([x,y],i)=>{
-    oval(x,y+4,10-i,6,'#80b1a1');oval(x,y,11-i,7,'#f2e0a4');oval(x,y-2,8-i*.5,4.5,'#a2c17d');
-  });
+  stations.forEach(park);
+  const ring=[350,388];
+  oval(...ring,63,28,'#68b6ae5c');oval(...ring,49,20,'#b8eed969');oval(...ring,28,11,'#79c7b9');
   const boat=(x,y,c)=>{
-    oval(x,y+5,19,4,'#6aa9aa88');
-    poly([[x-16,y],[x+16,y],[x+9,y+7],[x-10,y+7]],'#b8795e');
-    poly([[x,y-24],[x,y-2],[x-14,y-2]],'#fff2ca');poly([[x+3,y-18],[x+3,y-2],[x+12,y-2]],c);
+    oval(x,y+5,17,4,'#3a827c66');poly([[x-13,y],[x+15,y],[x+9,y+6],[x-8,y+6]],'#a57355');
+    poly([[x,y-21],[x,y-1],[x-13,y-1]],'#fff3d3');poly([[x+2,y-16],[x+2,y-1],[x+12,y-1]],c);
   };
-  boat(97,542,'#e7a27e');boat(548,377,'#e0ac62');boat(532,560,'#a28bb4');
+  boat(101,471,'#df8c72');boat(600,464,'#8d88c8');boat(358,670,'#d1a258');
 }
 
 const stages=[
-  {label:'人才培力',stations:['talent'],scenario:'先讓財會或營運同仁用去識別的樣本練習，選出一項要改善的工作。'},
-  {label:'企業診斷',stations:['diagnosis'],scenario:'以進銷存、流程自動化、財務分析及成本與風險管理盤點現況。'},
-  {label:'工具選型',stations:['tools'],scenario:'依產業、規模與既有系統比對工具，再用實際流程確認能否串接。'},
-  {label:'導入輔導',stations:['enterprise','supply','district'],scenario:'依需求選擇個別企業、供應鏈或商圈路線。商圈站提供需求盤點與交流經驗。'},
-  {label:'案例擴散',stations:['cases','events'],scenario:'對照導入前後的時間、錯誤率或其他可量測成果，再透過案例和觀摩交流。'}
+  {label:'人才培力',stations:['talent'],scenario:'和詩人從手邊的報表或憑證練起，挑一個值得改善的工作。'},
+  {label:'企業診斷',stations:['diagnosis'],scenario:'帶著課堂發現找法師，盤點進銷存、作業流程、財務分析與成本風險。'},
+  {label:'輔導訪視',stations:['visit'],scenario:'跟著鍊金術士走一遍現場，確認資料、使用者和驗收指標。'},
+  {label:'工具媒合導入',stations:['tools'],scenario:'選好工具後，和戰士從可控的單一流程試做，驗證工時與品質。'},
+  {label:'案例擴散',stations:['cases'],scenario:'把導入前後的差異整理成案例卡，和射手一起分享給同業。'}
 ];
 const relations=[
-  ['talent','diagnosis','把課堂練習遇到的問題帶進診斷，找出最需要改善的流程。','第 12–14、44 頁'],
-  ['diagnosis','tools','依診斷結果比對適合的工具類型與既有系統。','第 17、44、48–49 頁'],
-  ['tools','enterprise','針對單一企業痛點選擇工具，搭配訪視輔導驗證成果。','第 14、45–46、48–49 頁'],
-  ['tools','supply','跨企業串接訂單、出貨、帳款時，優先確認共用資料與流程。','第 15–17、47–49 頁'],
-  ['tools','district','商圈店家可先盤點訂單、收款與對帳，再比較適合的輕量工具。','第 17、20、51 頁'],
-  ['enterprise','cases','將個別企業的痛點、導入作法及改善成果整理成可參考的案例。','第 45、50 頁'],
-  ['supply','cases','從供應鏈案例比較跨企業串接方式與可量測效益。','第 15–16、47、50 頁'],
-  ['district','events','透過商圈交流盤點共同需求，再參考企業觀摩中的實際流程。','第 20、51 頁'],
-  ['cases','events','以企業觀摩與研習拆解案例細節，了解可移植的做法。','第 50–51 頁']
+  ['talent','diagnosis','把課堂遇到的問題帶進診斷，找出一項優先改善的流程。','第 12–14、44 頁'],
+  ['diagnosis','visit','依診斷結果安排訪視，確認現場流程、資料條件與作業人員需求。','第 14、44–46 頁'],
+  ['visit','tools','把訪視得到的痛點與基準數據，轉成選用條件和導入驗證指標。','第 14、17、45–49 頁'],
+  ['tools','cases','比較導入前後的變化，整理做法、效益與適用情境。','第 45、47、50–51 頁'],
+  ['cases','talent','案例可帶回課堂演練，成為下一輪培訓與需求盤點的題材。','第 13、20、50–51 頁']
 ];
 const milestones=[
-  ['2026-11-17','已完成','海外拓展實戰工作坊','events','第 51 頁'],
-  ['2026-11-19','已完成','商圈 AI 財務工具導入交流','district','第 20、51 頁'],
-  ['2026-11-27','已完成','兩場企業觀摩，分享個別企業與供應鏈經驗','events','第 51 頁'],
+  ['2026-11-17','已完成','海外拓展實戰工作坊','cases','第 51 頁'],
+  ['2026-11-19','已完成','商圈 AI 財務工具導入交流','visit','第 20、51 頁'],
+  ['2026-11-27','已完成','兩場企業觀摩，分享個別企業與供應鏈經驗','cases','第 51 頁'],
   ['2026-11-30','統計截至','數位課程共 10 堂、21 小時，累計 5,313 修課人次','talent','第 13 頁'],
   ['2027','規劃中','評估指引互動網頁規劃用於企業自評與工具推薦','tools','第 17、49 頁']
 ];
+const oldStations={enterprise:'tools',supply:'tools',district:'visit',events:'cases'};
 const stationIndex=id=>stations.findIndex(station=>station.id===id);
 const stationById=id=>stations[stationIndex(id)];
 const stageIndex=id=>stages.findIndex(stage=>stage.stations.includes(id));
@@ -469,6 +511,7 @@ function routeDetail(s){
     '<button type="button" class="light-button share-station" data-share>複製本站連結</button></section>';
 }
 function focusStation(id,{embedded=false,scroll=true,remember=true}={}){
+  id=oldStations[id]??id;
   const index=stationIndex(id);
   if(index<0)return;
   if(!filteredStation(stations[index])){
@@ -513,7 +556,7 @@ function tourShow(index){
   tourIndex=Math.max(0,Math.min(index,tourOrder.length-1));
   const s=stationById(tourOrder[tourIndex]);
   focusStation(s.id,{embedded:true,scroll:false,remember:false});
-  $('tour-caption').textContent=(tourIndex+1)+'／8　'+s.short+'｜'+stages[stageIndex(s.id)].scenario;
+  $('tour-caption').textContent=(tourIndex+1)+'／'+tourOrder.length+'　'+s.short+'｜'+stages[stageIndex(s.id)].scenario;
   $('tour-prev').disabled=tourIndex===0;
   $('tour-next').disabled=tourIndex===tourOrder.length-1;
   queueTour();
@@ -557,7 +600,7 @@ function bindExplorer(){
   $('tour-replay').addEventListener('click',()=>{touring=true;tourShow(0);});
   $('tour-end').addEventListener('click',endTour);
   $('intro-open').addEventListener('click',()=>{
-    showExplorer('開始探索','<p>點選地圖或清單中的地標，查看八站的成果與案例。也可以沿上方五階段路徑探索，或開啟情境導覽。</p><p class="note">方向鍵可移動旅人。地圖放大後可拖曳。點協作線或站內的協作依據可查看轉型路徑如何相連。</p><button type="button" class="primary" data-close>開始探索</button>');
+    showExplorer('開始探索','<p>點選園區查看店長、工作內容與離站前要準備的資料。可沿上方路徑依序探索，或開啟情境導覽。</p><p class="note">方向鍵可沿園區與橋梁移動。地圖放大後可拖曳。點協作線可查看兩站如何交接。</p><button type="button" class="primary" data-close>開始探索</button>');
   });
   document.addEventListener('click',event=>{
     const control=event.target.closest('[data-explore],[data-relation],[data-share],[data-zoom]');
@@ -610,14 +653,14 @@ const storage={
   get(key,fallback){try{return JSON.parse(localStorage.getItem('policy-island:'+key))??fallback}catch{return fallback}},
   set(key,value){try{localStorage.setItem('policy-island:'+key,JSON.stringify(value))}catch{}}
 };
-const start={x:35,y:81};
-const visited=new Set(storage.get('visited',[]));
+const start={x:43.5,y:26.2};
+const visited=new Set(storage.get('visited',[]).map(id=>oldStations[id]??id).filter(id=>stationIndex(id)>=0));
 let nickname=storage.get('nickname',''), position={...start}, active=0, tab='work', contactStation=null, toastTimer;
 let nearbyStation=-1, greetingTimer, soundOn=storage.get('sound',true);
 const playerGreeting='Hi！我要學財務AI轉型大法';
 const guideGreeting='請掃描QRcode填寫問卷，我測測你的數位靈根，再來傳授你適合的轉型大法！';
 const chats=new Map();
-const tabs=[['work','推動重點'],['firms','輔導案例'],['activities','活動'],['chat','問關主']];
+const tabs=[['work','工作內容'],['firms','輔導案例'],['activities','活動'],['chat','問店長']];
 const selection=(i)=>i===active?'true':'false';
 const mobile=()=>matchMedia('(max-width: 680px)').matches;
 const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -627,10 +670,10 @@ function renderNav(){
   const shown=stations.map((s,i)=>[s,i]).filter(([s])=>filteredStation(s));
   $('station-empty').hidden=shown.length>0;
   $('station-list').innerHTML=shown.map(([s,i])=>
-    '<button type="button" class="station-row" data-station="'+i+'" aria-current="'+selection(i)+'" style="--accent:'+s.color+'"><span class="row-icon">'+icon(s.icon)+'</span><span class="row-text"><strong>'+s.short+'</strong><small>'+s.count+'</small></span>'+(visited.has(s.id)?'<span class="visited" aria-label="已造訪">✓</span>':'')+'</button>'
+    '<button type="button" class="station-row" data-station="'+i+'" aria-current="'+selection(i)+'" style="--accent:'+s.color+'"><span class="park-portrait">'+keeper(s)+'</span><span class="row-text"><strong>'+s.title+'</strong><small>'+s.short+' · '+s.guide.split('・')[0]+'</small></span>'+(visited.has(s.id)?'<span class="visited" aria-label="已造訪">✓</span>':'')+'</button>'
   ).join('');
   $('pins').innerHTML=shown.map(([s,i])=>
-    '<button type="button" class="pin" data-station="'+i+'" aria-label="'+s.title+'" aria-current="'+selection(i)+'" style="--accent:'+s.color+';left:'+s.x+'%;top:'+s.y+'%"><span class="pin-avatar">'+avatar('guide',s.color,i)+'</span><span class="pin-badge">'+icon(s.icon)+'</span><span class="pin-label">'+s.short+'</span></button>'
+    '<button type="button" class="pin" data-station="'+i+'" aria-label="'+s.title+'" aria-current="'+selection(i)+'" style="--accent:'+s.color+';left:'+s.x+'%;top:'+s.y+'%"><span class="pin-avatar">'+keeper(s)+'</span><span class="pin-badge">'+(i+1)+'</span><span class="pin-label">'+s.short+'</span></button>'
   ).join('');
   renderExplore();
 }
@@ -697,9 +740,9 @@ function listEvents(events,withStation=false){
 function renderDetail(){
   const s=stations[active];
   $('detail').innerHTML=
-    '<div class="detail-header" style="--accent:'+s.color+'"><span class="detail-icon">'+icon(s.icon)+'</span><div><span class="eyebrow">'+s.part+' · '+s.short+'</span><h2 tabindex="-1">'+s.title+'</h2></div></div>'+
-    '<p class="lead">'+s.lead+'</p>'+
-    '<div class="guide-card"><span class="guide-art">'+avatar('guide',s.color,active)+'</span><div class="guide-name"><strong>'+s.guide+'</strong><small>'+s.short+'・虛擬關主</small></div><button class="light-button" data-tab="chat" type="button">'+icon('chat')+'向關主提問</button></div>'+
+    '<div class="park-hero" style="--accent:'+s.color+'"><div class="park-copy"><span class="eyebrow">'+s.short+' · '+s.part+'</span><h2 tabindex="-1">'+s.title+'</h2><p>'+s.lead+'</p></div><span class="park-hero-figure">'+keeper(s)+'</span></div>'+
+    '<div class="guide-card"><div class="guide-name"><strong>'+s.guide+'</strong><small>園區店長</small></div><button class="light-button" data-tab="chat" type="button">'+icon('chat')+'向店長提問</button></div>'+
+    '<div class="station-handoff"><strong>離站前準備</strong><p>'+s.take+'</p></div>'+
     '<div class="tabs" role="tablist" aria-label="站點內容">'+tabs.map(([id,label])=>'<button id="tab-'+id+'" type="button" role="tab" data-tab="'+id+'" aria-controls="tab-content" aria-selected="'+(tab===id)+'">'+label+'</button>').join('')+'</div>'+
     '<section class="tab-content" id="tab-content" role="tabpanel" aria-labelledby="tab-'+tab+'"></section>'+
     routeDetail(s)+
