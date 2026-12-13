@@ -361,7 +361,7 @@ function drawLandscape(overhead=false){
     ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=color;ctx.fill();
   };
   const oval=(x,y,rx,ry,tone)=>{
-    ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,Math.PI*2);ctx.fillStyle=tone;ctx.fill();
+    ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=tone;ctx.fill();
   };
   const stroke=(path,color,width)=>{
     ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke(path);
